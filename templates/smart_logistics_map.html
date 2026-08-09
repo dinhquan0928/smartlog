@@ -1,0 +1,5120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_43cb457e85a5d59b5389630e9310de6e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 50px; right: 50px; background: white; padding: 10px; border-radius: 8px; border: 2px solid #444; font-size: 12px;">
+        <b>📌 CHÚ THÍCH</b><br>
+        <span style="color: darkred;">●</span> Đơn ưu tiên 1<br>
+        <span style="color: orange;">●</span> Đơn ưu tiên 2<br>
+        <span style="color: green;">●</span> Đơn ưu tiên 3<br>
+        <span style="color: blue;">➖</span> Đường đi A*<br>
+        <span style="background: rgba(255,0,0,0.3);">🔥</span> Khu vực nóng
+    </div>
+    
+    
+            <div class="folium-map" id="map_43cb457e85a5d59b5389630e9310de6e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_43cb457e85a5d59b5389630e9310de6e = L.map(
+                "map_43cb457e85a5d59b5389630e9310de6e",
+                {
+                    center: [10.7769, 106.7009],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14.5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_43cb457e85a5d59b5389630e9310de6e);
+
+            
+
+        
+    
+            var tile_layer_dee115439bf1880ee04ca8a77f8b6dc9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_dee115439bf1880ee04ca8a77f8b6dc9.addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var tile_layer_40978dcc68f0de5a9d578d0c27ad4294 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_40978dcc68f0de5a9d578d0c27ad4294.addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var marker_d8002f5f3829d79965534b275b7424d8 = L.marker(
+                [10.7795, 106.699],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_9491c539938c41d8034184dca2eeafbd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b2e781a8d0fd64ab63741628a42d66ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5c02b3c46d4c780b2d241b879b567ef = $(`<div id="html_d5c02b3c46d4c780b2d241b879b567ef" style="width: 100.0%; height: 100.0%;">🏭 WH001</div>`)[0];
+                popup_b2e781a8d0fd64ab63741628a42d66ed.setContent(html_d5c02b3c46d4c780b2d241b879b567ef);
+            
+        
+
+        marker_d8002f5f3829d79965534b275b7424d8.bindPopup(popup_b2e781a8d0fd64ab63741628a42d66ed)
+        ;
+
+        
+    
+    
+                marker_d8002f5f3829d79965534b275b7424d8.setIcon(icon_9491c539938c41d8034184dca2eeafbd);
+            
+    
+            var marker_aabf35d61396ca56e689910016a85ded = L.marker(
+                [10.775, 106.703],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_ae3f77ee32f39db2e95c71984a20672c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f04e13e6d357611d50d84c5cff6a96e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4f1ceefc64345d283cee7166ebda386 = $(`<div id="html_c4f1ceefc64345d283cee7166ebda386" style="width: 100.0%; height: 100.0%;">🏭 WH002</div>`)[0];
+                popup_f04e13e6d357611d50d84c5cff6a96e0.setContent(html_c4f1ceefc64345d283cee7166ebda386);
+            
+        
+
+        marker_aabf35d61396ca56e689910016a85ded.bindPopup(popup_f04e13e6d357611d50d84c5cff6a96e0)
+        ;
+
+        
+    
+    
+                marker_aabf35d61396ca56e689910016a85ded.setIcon(icon_ae3f77ee32f39db2e95c71984a20672c);
+            
+    
+            var marker_72d45c9ae7ea8e95bb0530e2c72a8816 = L.marker(
+                [10.782, 106.696],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_28771d86a6b139fceff700c1ab7b1261 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a0fae6a235d3d1394b936ad51cc0ff5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e585409b720cea300c2a18897b223148 = $(`<div id="html_e585409b720cea300c2a18897b223148" style="width: 100.0%; height: 100.0%;">🏭 WH003</div>`)[0];
+                popup_a0fae6a235d3d1394b936ad51cc0ff5e.setContent(html_e585409b720cea300c2a18897b223148);
+            
+        
+
+        marker_72d45c9ae7ea8e95bb0530e2c72a8816.bindPopup(popup_a0fae6a235d3d1394b936ad51cc0ff5e)
+        ;
+
+        
+    
+    
+                marker_72d45c9ae7ea8e95bb0530e2c72a8816.setIcon(icon_28771d86a6b139fceff700c1ab7b1261);
+            
+    
+            var marker_9f491775bf4e7f817ecdb4b7cc929716 = L.marker(
+                [10.7705, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_8e0dc07bbc75bba4123bee4172eeeb51 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fef1650544f74b988420a864009680eb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04ee0da72ad9da01e017dd1f2c5f1a7b = $(`<div id="html_04ee0da72ad9da01e017dd1f2c5f1a7b" style="width: 100.0%; height: 100.0%;">🏭 WH004</div>`)[0];
+                popup_fef1650544f74b988420a864009680eb.setContent(html_04ee0da72ad9da01e017dd1f2c5f1a7b);
+            
+        
+
+        marker_9f491775bf4e7f817ecdb4b7cc929716.bindPopup(popup_fef1650544f74b988420a864009680eb)
+        ;
+
+        
+    
+    
+                marker_9f491775bf4e7f817ecdb4b7cc929716.setIcon(icon_8e0dc07bbc75bba4123bee4172eeeb51);
+            
+    
+            var marker_f9607023a987d28857010228781bd37c = L.marker(
+                [10.788, 106.692],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_3506acecd188b38013d8b783ee7f34e6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_81d3171e5398314c2a54ee086e361659 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19066f40164e19b127c39fe1ffeb37db = $(`<div id="html_19066f40164e19b127c39fe1ffeb37db" style="width: 100.0%; height: 100.0%;">🏭 WH005</div>`)[0];
+                popup_81d3171e5398314c2a54ee086e361659.setContent(html_19066f40164e19b127c39fe1ffeb37db);
+            
+        
+
+        marker_f9607023a987d28857010228781bd37c.bindPopup(popup_81d3171e5398314c2a54ee086e361659)
+        ;
+
+        
+    
+    
+                marker_f9607023a987d28857010228781bd37c.setIcon(icon_3506acecd188b38013d8b783ee7f34e6);
+            
+    
+            var marker_241ee2e67a0fc9e647f83dac6b98cf1a = L.marker(
+                [10.7665, 106.708],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_74bbbbe9cbf6adce6594e5969792861a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3d8d9ca95fb41fb70b9c72f9a211e7b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4a93a4cda6026bbbd184ffd7b991d05c = $(`<div id="html_4a93a4cda6026bbbd184ffd7b991d05c" style="width: 100.0%; height: 100.0%;">🏭 WH006</div>`)[0];
+                popup_3d8d9ca95fb41fb70b9c72f9a211e7b3.setContent(html_4a93a4cda6026bbbd184ffd7b991d05c);
+            
+        
+
+        marker_241ee2e67a0fc9e647f83dac6b98cf1a.bindPopup(popup_3d8d9ca95fb41fb70b9c72f9a211e7b3)
+        ;
+
+        
+    
+    
+                marker_241ee2e67a0fc9e647f83dac6b98cf1a.setIcon(icon_74bbbbe9cbf6adce6594e5969792861a);
+            
+    
+            var marker_662aa6eee23fed075f0df576a9a0570f = L.marker(
+                [10.7855, 106.703],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_9f4376ca7504186226a644ac05d62435 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3525fe89a1a048e1add6d81b65a74c5f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b5579632e68fae001c238b57f2a4d1b5 = $(`<div id="html_b5579632e68fae001c238b57f2a4d1b5" style="width: 100.0%; height: 100.0%;">🏭 WH007</div>`)[0];
+                popup_3525fe89a1a048e1add6d81b65a74c5f.setContent(html_b5579632e68fae001c238b57f2a4d1b5);
+            
+        
+
+        marker_662aa6eee23fed075f0df576a9a0570f.bindPopup(popup_3525fe89a1a048e1add6d81b65a74c5f)
+        ;
+
+        
+    
+    
+                marker_662aa6eee23fed075f0df576a9a0570f.setIcon(icon_9f4376ca7504186226a644ac05d62435);
+            
+    
+            var marker_61d20a35031928bcfaa24ac0cc1096ae = L.marker(
+                [10.7735, 106.697],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_c615367d6c08b345229adbc91512200d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b19120bfdfeb7c0694ac76d56c39b6f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85107842bb3687a3b8ae0c1368de57e6 = $(`<div id="html_85107842bb3687a3b8ae0c1368de57e6" style="width: 100.0%; height: 100.0%;">🏭 WH008</div>`)[0];
+                popup_b19120bfdfeb7c0694ac76d56c39b6f3.setContent(html_85107842bb3687a3b8ae0c1368de57e6);
+            
+        
+
+        marker_61d20a35031928bcfaa24ac0cc1096ae.bindPopup(popup_b19120bfdfeb7c0694ac76d56c39b6f3)
+        ;
+
+        
+    
+    
+                marker_61d20a35031928bcfaa24ac0cc1096ae.setIcon(icon_c615367d6c08b345229adbc91512200d);
+            
+    
+            var marker_4b1afe264876835bb095287c3bf26bae = L.marker(
+                [10.78, 106.706],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_c9546437e57d96cb28619980d385ec3b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9bb1bba60900db2136ec5565b9fcaabb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a2fb0da2add651ae64c4bd5bce49326 = $(`<div id="html_8a2fb0da2add651ae64c4bd5bce49326" style="width: 100.0%; height: 100.0%;">🏭 WH009</div>`)[0];
+                popup_9bb1bba60900db2136ec5565b9fcaabb.setContent(html_8a2fb0da2add651ae64c4bd5bce49326);
+            
+        
+
+        marker_4b1afe264876835bb095287c3bf26bae.bindPopup(popup_9bb1bba60900db2136ec5565b9fcaabb)
+        ;
+
+        
+    
+    
+                marker_4b1afe264876835bb095287c3bf26bae.setIcon(icon_c9546437e57d96cb28619980d385ec3b);
+            
+    
+            var marker_97c6fd57310226ff2d8058dab19a7468 = L.marker(
+                [10.768, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_58dd62211588d43b91e0d49c861cc557 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fa710a71436829a8d1725016f674d3d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9a9960aabd45759702a584d6697a928a = $(`<div id="html_9a9960aabd45759702a584d6697a928a" style="width: 100.0%; height: 100.0%;">🏭 WH010</div>`)[0];
+                popup_fa710a71436829a8d1725016f674d3d8.setContent(html_9a9960aabd45759702a584d6697a928a);
+            
+        
+
+        marker_97c6fd57310226ff2d8058dab19a7468.bindPopup(popup_fa710a71436829a8d1725016f674d3d8)
+        ;
+
+        
+    
+    
+                marker_97c6fd57310226ff2d8058dab19a7468.setIcon(icon_58dd62211588d43b91e0d49c861cc557);
+            
+    
+            var marker_9a99a52968702beff6322198add2509d = L.marker(
+                [10.7765, 106.7],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_8c09deb93f0bf2df96f79d1a21385e61 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fdf6b7ffa8ddaff415fa0f97e5a7d1a1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2fc8a3c2274a9d2c47f5934b9037cb44 = $(`<div id="html_2fc8a3c2274a9d2c47f5934b9037cb44" style="width: 100.0%; height: 100.0%;">🏭 WH011</div>`)[0];
+                popup_fdf6b7ffa8ddaff415fa0f97e5a7d1a1.setContent(html_2fc8a3c2274a9d2c47f5934b9037cb44);
+            
+        
+
+        marker_9a99a52968702beff6322198add2509d.bindPopup(popup_fdf6b7ffa8ddaff415fa0f97e5a7d1a1)
+        ;
+
+        
+    
+    
+                marker_9a99a52968702beff6322198add2509d.setIcon(icon_8c09deb93f0bf2df96f79d1a21385e61);
+            
+    
+            var marker_13adf475eb48d3f52c28746d895fe4ba = L.marker(
+                [10.7715, 106.704],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_701224bcc6192efa0ad237b3deaea86d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb76eae9fa6ea3d96eebae744a3ac3d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac5a39169157d905557867060fddefc3 = $(`<div id="html_ac5a39169157d905557867060fddefc3" style="width: 100.0%; height: 100.0%;">🏭 WH012</div>`)[0];
+                popup_bb76eae9fa6ea3d96eebae744a3ac3d2.setContent(html_ac5a39169157d905557867060fddefc3);
+            
+        
+
+        marker_13adf475eb48d3f52c28746d895fe4ba.bindPopup(popup_bb76eae9fa6ea3d96eebae744a3ac3d2)
+        ;
+
+        
+    
+    
+                marker_13adf475eb48d3f52c28746d895fe4ba.setIcon(icon_701224bcc6192efa0ad237b3deaea86d);
+            
+    
+            var marker_d344aa492e589b6e7615ab6657ba4853 = L.marker(
+                [10.7835, 106.695],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_7dc2027e34dcc482380ff90c43cfe82b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4442aa76b6f640978a9206164e9fd683 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9a7555af84ce4fca9bd3060698f892a = $(`<div id="html_a9a7555af84ce4fca9bd3060698f892a" style="width: 100.0%; height: 100.0%;">🏭 WH013</div>`)[0];
+                popup_4442aa76b6f640978a9206164e9fd683.setContent(html_a9a7555af84ce4fca9bd3060698f892a);
+            
+        
+
+        marker_d344aa492e589b6e7615ab6657ba4853.bindPopup(popup_4442aa76b6f640978a9206164e9fd683)
+        ;
+
+        
+    
+    
+                marker_d344aa492e589b6e7615ab6657ba4853.setIcon(icon_7dc2027e34dcc482380ff90c43cfe82b);
+            
+    
+            var marker_d2f8178ca13b71268f6afce16da72832 = L.marker(
+                [10.769, 106.702],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_5257fb708565f2b56bb3af689a0d1e86 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2ed5e32210bf07f137e905e13f43a70f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_10bd8aaf9eee79275099dbc15a2163de = $(`<div id="html_10bd8aaf9eee79275099dbc15a2163de" style="width: 100.0%; height: 100.0%;">🏭 WH014</div>`)[0];
+                popup_2ed5e32210bf07f137e905e13f43a70f.setContent(html_10bd8aaf9eee79275099dbc15a2163de);
+            
+        
+
+        marker_d2f8178ca13b71268f6afce16da72832.bindPopup(popup_2ed5e32210bf07f137e905e13f43a70f)
+        ;
+
+        
+    
+    
+                marker_d2f8178ca13b71268f6afce16da72832.setIcon(icon_5257fb708565f2b56bb3af689a0d1e86);
+            
+    
+            var marker_11c23122eb333beaf9602a3b22dea342 = L.marker(
+                [10.787, 106.691],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_283a574b456ce77e39b12f7842e94b9a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_64207bec7783710a2381fc9dffeca268 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_641635ae5147e7247676ae5533a459f8 = $(`<div id="html_641635ae5147e7247676ae5533a459f8" style="width: 100.0%; height: 100.0%;">🏭 WH015</div>`)[0];
+                popup_64207bec7783710a2381fc9dffeca268.setContent(html_641635ae5147e7247676ae5533a459f8);
+            
+        
+
+        marker_11c23122eb333beaf9602a3b22dea342.bindPopup(popup_64207bec7783710a2381fc9dffeca268)
+        ;
+
+        
+    
+    
+                marker_11c23122eb333beaf9602a3b22dea342.setIcon(icon_283a574b456ce77e39b12f7842e94b9a);
+            
+    
+            var marker_32cc302d62839e0a8e498a3634d2b1be = L.marker(
+                [10.765, 106.709],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_03e3c37a5f42c91f224c60ca539a4074 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9e3d23103e82b741332ecf749fe40abf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_244b151897186ca46aed2f9d7c34c3f7 = $(`<div id="html_244b151897186ca46aed2f9d7c34c3f7" style="width: 100.0%; height: 100.0%;">🏭 WH016</div>`)[0];
+                popup_9e3d23103e82b741332ecf749fe40abf.setContent(html_244b151897186ca46aed2f9d7c34c3f7);
+            
+        
+
+        marker_32cc302d62839e0a8e498a3634d2b1be.bindPopup(popup_9e3d23103e82b741332ecf749fe40abf)
+        ;
+
+        
+    
+    
+                marker_32cc302d62839e0a8e498a3634d2b1be.setIcon(icon_03e3c37a5f42c91f224c60ca539a4074);
+            
+    
+            var marker_0ca4deec663c884d84916742afa13313 = L.marker(
+                [10.784, 106.704],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_0b89355c9d7c9110fbc93c163851c6ba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e4b57f3c73713890ce1fc656d668eea6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bc34a41b2ab49aee1aeecd74e873e6b8 = $(`<div id="html_bc34a41b2ab49aee1aeecd74e873e6b8" style="width: 100.0%; height: 100.0%;">🏭 WH017</div>`)[0];
+                popup_e4b57f3c73713890ce1fc656d668eea6.setContent(html_bc34a41b2ab49aee1aeecd74e873e6b8);
+            
+        
+
+        marker_0ca4deec663c884d84916742afa13313.bindPopup(popup_e4b57f3c73713890ce1fc656d668eea6)
+        ;
+
+        
+    
+    
+                marker_0ca4deec663c884d84916742afa13313.setIcon(icon_0b89355c9d7c9110fbc93c163851c6ba);
+            
+    
+            var marker_5ffb15bcb9f5c2324c649d0a1b60e076 = L.marker(
+                [10.772, 106.695],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_a024acd8c3bb35ff6e46621f7694beaa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8db2408a995da32b6a81b745b346da6b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cf07c8d17dedb3cdbe2390212edcfb08 = $(`<div id="html_cf07c8d17dedb3cdbe2390212edcfb08" style="width: 100.0%; height: 100.0%;">🏭 WH018</div>`)[0];
+                popup_8db2408a995da32b6a81b745b346da6b.setContent(html_cf07c8d17dedb3cdbe2390212edcfb08);
+            
+        
+
+        marker_5ffb15bcb9f5c2324c649d0a1b60e076.bindPopup(popup_8db2408a995da32b6a81b745b346da6b)
+        ;
+
+        
+    
+    
+                marker_5ffb15bcb9f5c2324c649d0a1b60e076.setIcon(icon_a024acd8c3bb35ff6e46621f7694beaa);
+            
+    
+            var marker_68e6fd4914d8df40e89df88961ca02c7 = L.marker(
+                [10.789, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_1d7f9f66a9430c7ee9356f92c2130e89 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_81f9acf1f93738ee486f984d2d039f76 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d442d8e03e173e2d95f7117f046f8c1f = $(`<div id="html_d442d8e03e173e2d95f7117f046f8c1f" style="width: 100.0%; height: 100.0%;">🏭 WH019</div>`)[0];
+                popup_81f9acf1f93738ee486f984d2d039f76.setContent(html_d442d8e03e173e2d95f7117f046f8c1f);
+            
+        
+
+        marker_68e6fd4914d8df40e89df88961ca02c7.bindPopup(popup_81f9acf1f93738ee486f984d2d039f76)
+        ;
+
+        
+    
+    
+                marker_68e6fd4914d8df40e89df88961ca02c7.setIcon(icon_1d7f9f66a9430c7ee9356f92c2130e89);
+            
+    
+            var marker_537d23f5dee6af0372284f1c7e3f52b3 = L.marker(
+                [10.7675, 106.707],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_812c4e656581342873064bdb658dd7a9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f30ae31c81cff067ce425eafc9e4555c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0fa4526224d6512eda35fb85180161d9 = $(`<div id="html_0fa4526224d6512eda35fb85180161d9" style="width: 100.0%; height: 100.0%;">🏭 WH020</div>`)[0];
+                popup_f30ae31c81cff067ce425eafc9e4555c.setContent(html_0fa4526224d6512eda35fb85180161d9);
+            
+        
+
+        marker_537d23f5dee6af0372284f1c7e3f52b3.bindPopup(popup_f30ae31c81cff067ce425eafc9e4555c)
+        ;
+
+        
+    
+    
+                marker_537d23f5dee6af0372284f1c7e3f52b3.setIcon(icon_812c4e656581342873064bdb658dd7a9);
+            
+    
+            var marker_e1f2608335724e86fd6dab7779db74e4 = L.marker(
+                [10.7775, 106.698],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_8576437be5049482200d8f0866135d01 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d939acdfe517db7c44dbae312cca27ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a6f0eb8f71593c1ae073d92593c4117 = $(`<div id="html_8a6f0eb8f71593c1ae073d92593c4117" style="width: 100.0%; height: 100.0%;">🏭 WH021</div>`)[0];
+                popup_d939acdfe517db7c44dbae312cca27ba.setContent(html_8a6f0eb8f71593c1ae073d92593c4117);
+            
+        
+
+        marker_e1f2608335724e86fd6dab7779db74e4.bindPopup(popup_d939acdfe517db7c44dbae312cca27ba)
+        ;
+
+        
+    
+    
+                marker_e1f2608335724e86fd6dab7779db74e4.setIcon(icon_8576437be5049482200d8f0866135d01);
+            
+    
+            var marker_1e862a785b058e2f246498ccfd113a64 = L.marker(
+                [10.7745, 106.702],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_a72ac726f93546baa429897de30b6fe5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bc8957569c941e2f8d45031f4b494c8b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_55bc6c393ba233241eb2264b422d34cf = $(`<div id="html_55bc6c393ba233241eb2264b422d34cf" style="width: 100.0%; height: 100.0%;">🏭 WH022</div>`)[0];
+                popup_bc8957569c941e2f8d45031f4b494c8b.setContent(html_55bc6c393ba233241eb2264b422d34cf);
+            
+        
+
+        marker_1e862a785b058e2f246498ccfd113a64.bindPopup(popup_bc8957569c941e2f8d45031f4b494c8b)
+        ;
+
+        
+    
+    
+                marker_1e862a785b058e2f246498ccfd113a64.setIcon(icon_a72ac726f93546baa429897de30b6fe5);
+            
+    
+            var marker_d8fdcc286176c53e27d852d6b94d5901 = L.marker(
+                [10.7815, 106.697],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_9f78af2d70a7a0701d2d572571e8ab64 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7b12054e1b487d3a3090e6aef4ea2f11 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6154141b2a1ff9c5f8d707db744ea75b = $(`<div id="html_6154141b2a1ff9c5f8d707db744ea75b" style="width: 100.0%; height: 100.0%;">🏭 WH023</div>`)[0];
+                popup_7b12054e1b487d3a3090e6aef4ea2f11.setContent(html_6154141b2a1ff9c5f8d707db744ea75b);
+            
+        
+
+        marker_d8fdcc286176c53e27d852d6b94d5901.bindPopup(popup_7b12054e1b487d3a3090e6aef4ea2f11)
+        ;
+
+        
+    
+    
+                marker_d8fdcc286176c53e27d852d6b94d5901.setIcon(icon_9f78af2d70a7a0701d2d572571e8ab64);
+            
+    
+            var marker_d361180444c7fd6ea61abb34ba4743ad = L.marker(
+                [10.7685, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_c7f009e8877fda52ab19851076daa6c4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72df50605973402db81ca249eabda160 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a049b884efe67841bb13bbef250f3cf = $(`<div id="html_6a049b884efe67841bb13bbef250f3cf" style="width: 100.0%; height: 100.0%;">🏭 WH024</div>`)[0];
+                popup_72df50605973402db81ca249eabda160.setContent(html_6a049b884efe67841bb13bbef250f3cf);
+            
+        
+
+        marker_d361180444c7fd6ea61abb34ba4743ad.bindPopup(popup_72df50605973402db81ca249eabda160)
+        ;
+
+        
+    
+    
+                marker_d361180444c7fd6ea61abb34ba4743ad.setIcon(icon_c7f009e8877fda52ab19851076daa6c4);
+            
+    
+            var marker_e48933786a40d8b412a1cd9e4a27c06b = L.marker(
+                [10.7865, 106.69],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_e25c72dbef3191284e2a209531992b54 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e874d2a9efe7ebd70b71dd6a73875a5d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6e028c2fdb5399041a4eeb0da3ee1709 = $(`<div id="html_6e028c2fdb5399041a4eeb0da3ee1709" style="width: 100.0%; height: 100.0%;">🏭 WH025</div>`)[0];
+                popup_e874d2a9efe7ebd70b71dd6a73875a5d.setContent(html_6e028c2fdb5399041a4eeb0da3ee1709);
+            
+        
+
+        marker_e48933786a40d8b412a1cd9e4a27c06b.bindPopup(popup_e874d2a9efe7ebd70b71dd6a73875a5d)
+        ;
+
+        
+    
+    
+                marker_e48933786a40d8b412a1cd9e4a27c06b.setIcon(icon_e25c72dbef3191284e2a209531992b54);
+            
+    
+            var marker_eee442fa1b02e82f5e0830ac8033d77b = L.marker(
+                [10.7645, 106.71],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_c60bf30ede6eba0a3782f2623094d41c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a77e6b432e587ea98a279dea4331a155 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47f2eaa436266c57b105eb61c10d94ae = $(`<div id="html_47f2eaa436266c57b105eb61c10d94ae" style="width: 100.0%; height: 100.0%;">🏭 WH026</div>`)[0];
+                popup_a77e6b432e587ea98a279dea4331a155.setContent(html_47f2eaa436266c57b105eb61c10d94ae);
+            
+        
+
+        marker_eee442fa1b02e82f5e0830ac8033d77b.bindPopup(popup_a77e6b432e587ea98a279dea4331a155)
+        ;
+
+        
+    
+    
+                marker_eee442fa1b02e82f5e0830ac8033d77b.setIcon(icon_c60bf30ede6eba0a3782f2623094d41c);
+            
+    
+            var marker_224d9ac4906b34860ad9f4438b9af38d = L.marker(
+                [10.783, 106.705],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_af90639e5a402d7820e4c4b03502e774 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_49803aca97e335b6ba3389532a969c9a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_56b7ffecc479c7fd1c0ab20a3deefd0e = $(`<div id="html_56b7ffecc479c7fd1c0ab20a3deefd0e" style="width: 100.0%; height: 100.0%;">🏭 WH027</div>`)[0];
+                popup_49803aca97e335b6ba3389532a969c9a.setContent(html_56b7ffecc479c7fd1c0ab20a3deefd0e);
+            
+        
+
+        marker_224d9ac4906b34860ad9f4438b9af38d.bindPopup(popup_49803aca97e335b6ba3389532a969c9a)
+        ;
+
+        
+    
+    
+                marker_224d9ac4906b34860ad9f4438b9af38d.setIcon(icon_af90639e5a402d7820e4c4b03502e774);
+            
+    
+            var marker_39acb3ce173415f166930f3a33b8c34a = L.marker(
+                [10.77, 106.694],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_873c43ddc4fce046fe735b432a14723d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_088a19e6c3f0f1c8418bfca5d32e1e31 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_01ae0044297a5a339bd45cf40ec283db = $(`<div id="html_01ae0044297a5a339bd45cf40ec283db" style="width: 100.0%; height: 100.0%;">🏭 WH028</div>`)[0];
+                popup_088a19e6c3f0f1c8418bfca5d32e1e31.setContent(html_01ae0044297a5a339bd45cf40ec283db);
+            
+        
+
+        marker_39acb3ce173415f166930f3a33b8c34a.bindPopup(popup_088a19e6c3f0f1c8418bfca5d32e1e31)
+        ;
+
+        
+    
+    
+                marker_39acb3ce173415f166930f3a33b8c34a.setIcon(icon_873c43ddc4fce046fe735b432a14723d);
+            
+    
+            var marker_0a85f57292eefcbd273eef5c18eb481e = L.marker(
+                [10.7885, 106.692],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_8473a34731f3698f329a94201e24b3c4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f3418ea948f87e91001d5f5fada4e91d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b65240c13326bbb19d4a5bd638c0e748 = $(`<div id="html_b65240c13326bbb19d4a5bd638c0e748" style="width: 100.0%; height: 100.0%;">🏭 WH029</div>`)[0];
+                popup_f3418ea948f87e91001d5f5fada4e91d.setContent(html_b65240c13326bbb19d4a5bd638c0e748);
+            
+        
+
+        marker_0a85f57292eefcbd273eef5c18eb481e.bindPopup(popup_f3418ea948f87e91001d5f5fada4e91d)
+        ;
+
+        
+    
+    
+                marker_0a85f57292eefcbd273eef5c18eb481e.setIcon(icon_8473a34731f3698f329a94201e24b3c4);
+            
+    
+            var marker_f5f5d3fd6a6c48571f90d8ed0c2662fd = L.marker(
+                [10.766, 106.709],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_85ba01186b3d17543d9ab7ecbd68fa8d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_89d426364628abe71e508d207fd6fd47 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0e68c03777a09225838f2cdde74175c8 = $(`<div id="html_0e68c03777a09225838f2cdde74175c8" style="width: 100.0%; height: 100.0%;">🏭 WH030</div>`)[0];
+                popup_89d426364628abe71e508d207fd6fd47.setContent(html_0e68c03777a09225838f2cdde74175c8);
+            
+        
+
+        marker_f5f5d3fd6a6c48571f90d8ed0c2662fd.bindPopup(popup_89d426364628abe71e508d207fd6fd47)
+        ;
+
+        
+    
+    
+                marker_f5f5d3fd6a6c48571f90d8ed0c2662fd.setIcon(icon_85ba01186b3d17543d9ab7ecbd68fa8d);
+            
+    
+            var marker_bb4faea3d5c60ea824b5c93cddfb0015 = L.marker(
+                [10.7785, 106.698],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_8e373bb0374b1d69de4c29e0fbe4a19a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e317fd6ce99bf038044e63d30c517405 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ddd3fa9789abc9492ccbe0e84d3ed374 = $(`<div id="html_ddd3fa9789abc9492ccbe0e84d3ed374" style="width: 100.0%; height: 100.0%;">🏭 WH031</div>`)[0];
+                popup_e317fd6ce99bf038044e63d30c517405.setContent(html_ddd3fa9789abc9492ccbe0e84d3ed374);
+            
+        
+
+        marker_bb4faea3d5c60ea824b5c93cddfb0015.bindPopup(popup_e317fd6ce99bf038044e63d30c517405)
+        ;
+
+        
+    
+    
+                marker_bb4faea3d5c60ea824b5c93cddfb0015.setIcon(icon_8e373bb0374b1d69de4c29e0fbe4a19a);
+            
+    
+            var marker_160814f2454519988c5425550276ed92 = L.marker(
+                [10.773, 106.703],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_5fcf89f7c9a2efe75aa0bc1f0793623b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f6503b14cc922ccb495376f85dbb2445 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aaf80c41583aa82a5fee42a29b0f3d21 = $(`<div id="html_aaf80c41583aa82a5fee42a29b0f3d21" style="width: 100.0%; height: 100.0%;">🏭 WH032</div>`)[0];
+                popup_f6503b14cc922ccb495376f85dbb2445.setContent(html_aaf80c41583aa82a5fee42a29b0f3d21);
+            
+        
+
+        marker_160814f2454519988c5425550276ed92.bindPopup(popup_f6503b14cc922ccb495376f85dbb2445)
+        ;
+
+        
+    
+    
+                marker_160814f2454519988c5425550276ed92.setIcon(icon_5fcf89f7c9a2efe75aa0bc1f0793623b);
+            
+    
+            var marker_1b68ccfbf97546653eff4e64926d846a = L.marker(
+                [10.7825, 106.695],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_36f8ccac21522bf40b54010f007a9332 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7a54f5c6d1a8407e95df410c1ec1a49f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_779c15cc77aad39aa1d935c86dc2efb3 = $(`<div id="html_779c15cc77aad39aa1d935c86dc2efb3" style="width: 100.0%; height: 100.0%;">🏭 WH033</div>`)[0];
+                popup_7a54f5c6d1a8407e95df410c1ec1a49f.setContent(html_779c15cc77aad39aa1d935c86dc2efb3);
+            
+        
+
+        marker_1b68ccfbf97546653eff4e64926d846a.bindPopup(popup_7a54f5c6d1a8407e95df410c1ec1a49f)
+        ;
+
+        
+    
+    
+                marker_1b68ccfbf97546653eff4e64926d846a.setIcon(icon_36f8ccac21522bf40b54010f007a9332);
+            
+    
+            var marker_91bb47aa66aa097e0e715889cb9349c2 = L.marker(
+                [10.7695, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_171793442577e11e418994a800fd99ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_faa123ec052f0cd5e32f7cca072cd6f0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_138f893b3d9fe8a2bd7023d79487a90b = $(`<div id="html_138f893b3d9fe8a2bd7023d79487a90b" style="width: 100.0%; height: 100.0%;">🏭 WH034</div>`)[0];
+                popup_faa123ec052f0cd5e32f7cca072cd6f0.setContent(html_138f893b3d9fe8a2bd7023d79487a90b);
+            
+        
+
+        marker_91bb47aa66aa097e0e715889cb9349c2.bindPopup(popup_faa123ec052f0cd5e32f7cca072cd6f0)
+        ;
+
+        
+    
+    
+                marker_91bb47aa66aa097e0e715889cb9349c2.setIcon(icon_171793442577e11e418994a800fd99ae);
+            
+    
+            var marker_39d57b37dceff3fa5c9cb0c4cfa9c7d6 = L.marker(
+                [10.7875, 106.691],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_733bf3a18c1b3374bd594e4242663fdc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5e960ca077668cae99d48de3a8f92057 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9bfde477c39d63e85b352bbc22a62636 = $(`<div id="html_9bfde477c39d63e85b352bbc22a62636" style="width: 100.0%; height: 100.0%;">🏭 WH035</div>`)[0];
+                popup_5e960ca077668cae99d48de3a8f92057.setContent(html_9bfde477c39d63e85b352bbc22a62636);
+            
+        
+
+        marker_39d57b37dceff3fa5c9cb0c4cfa9c7d6.bindPopup(popup_5e960ca077668cae99d48de3a8f92057)
+        ;
+
+        
+    
+    
+                marker_39d57b37dceff3fa5c9cb0c4cfa9c7d6.setIcon(icon_733bf3a18c1b3374bd594e4242663fdc);
+            
+    
+            var marker_9c75a0a238c71feedafb706bf24de0e1 = L.marker(
+                [10.7655, 106.71],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_d434498921b327795d0c43234a4e9a8d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6645c6dcc24ee6365f68c566bd748997 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee69202cd3938c15b4e05231a92228fd = $(`<div id="html_ee69202cd3938c15b4e05231a92228fd" style="width: 100.0%; height: 100.0%;">🏭 WH036</div>`)[0];
+                popup_6645c6dcc24ee6365f68c566bd748997.setContent(html_ee69202cd3938c15b4e05231a92228fd);
+            
+        
+
+        marker_9c75a0a238c71feedafb706bf24de0e1.bindPopup(popup_6645c6dcc24ee6365f68c566bd748997)
+        ;
+
+        
+    
+    
+                marker_9c75a0a238c71feedafb706bf24de0e1.setIcon(icon_d434498921b327795d0c43234a4e9a8d);
+            
+    
+            var marker_89405ddaebaa2838b413df421d931b7d = L.marker(
+                [10.7845, 106.704],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_bc09fb5ccd2e8aa958e233dbacbcb12f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_03f83c37695370810052f1f4d7a9b0a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fa4648a78003d71c169228c528f99430 = $(`<div id="html_fa4648a78003d71c169228c528f99430" style="width: 100.0%; height: 100.0%;">🏭 WH037</div>`)[0];
+                popup_03f83c37695370810052f1f4d7a9b0a6.setContent(html_fa4648a78003d71c169228c528f99430);
+            
+        
+
+        marker_89405ddaebaa2838b413df421d931b7d.bindPopup(popup_03f83c37695370810052f1f4d7a9b0a6)
+        ;
+
+        
+    
+    
+                marker_89405ddaebaa2838b413df421d931b7d.setIcon(icon_bc09fb5ccd2e8aa958e233dbacbcb12f);
+            
+    
+            var marker_541a0b58fecc5be94f455c062441bf93 = L.marker(
+                [10.771, 106.696],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_7270a3d033f59dbf308bb023eb1714f1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b0309ea6c33bbf4061a91dcd7390671 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45a61720c3e975b7341c507008985d8e = $(`<div id="html_45a61720c3e975b7341c507008985d8e" style="width: 100.0%; height: 100.0%;">🏭 WH038</div>`)[0];
+                popup_3b0309ea6c33bbf4061a91dcd7390671.setContent(html_45a61720c3e975b7341c507008985d8e);
+            
+        
+
+        marker_541a0b58fecc5be94f455c062441bf93.bindPopup(popup_3b0309ea6c33bbf4061a91dcd7390671)
+        ;
+
+        
+    
+    
+                marker_541a0b58fecc5be94f455c062441bf93.setIcon(icon_7270a3d033f59dbf308bb023eb1714f1);
+            
+    
+            var marker_c1dacfc95530b085ad6efdf6907c31fd = L.marker(
+                [10.7895, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_c1caf26cda112681f14fac635ffcd0a1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f6497f718220817f416605f00539ebb4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c3ac6d0c74f17f2e41ec2deef6c4350 = $(`<div id="html_5c3ac6d0c74f17f2e41ec2deef6c4350" style="width: 100.0%; height: 100.0%;">🏭 WH039</div>`)[0];
+                popup_f6497f718220817f416605f00539ebb4.setContent(html_5c3ac6d0c74f17f2e41ec2deef6c4350);
+            
+        
+
+        marker_c1dacfc95530b085ad6efdf6907c31fd.bindPopup(popup_f6497f718220817f416605f00539ebb4)
+        ;
+
+        
+    
+    
+                marker_c1dacfc95530b085ad6efdf6907c31fd.setIcon(icon_c1caf26cda112681f14fac635ffcd0a1);
+            
+    
+            var marker_e920bb839556e8519a1a94305cb5af73 = L.marker(
+                [10.767, 106.706],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_ccb2b60c2c57c6fea427ea95c7f3c1c1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5cb2f13cf8934d8161f2c97fd55843b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60f13877146a9c444c2de4eb7c187eee = $(`<div id="html_60f13877146a9c444c2de4eb7c187eee" style="width: 100.0%; height: 100.0%;">🏭 WH040</div>`)[0];
+                popup_5cb2f13cf8934d8161f2c97fd55843b6.setContent(html_60f13877146a9c444c2de4eb7c187eee);
+            
+        
+
+        marker_e920bb839556e8519a1a94305cb5af73.bindPopup(popup_5cb2f13cf8934d8161f2c97fd55843b6)
+        ;
+
+        
+    
+    
+                marker_e920bb839556e8519a1a94305cb5af73.setIcon(icon_ccb2b60c2c57c6fea427ea95c7f3c1c1);
+            
+    
+            var marker_37c3ceba2f8b6cf9838fdac10f5a976f = L.marker(
+                [10.776, 106.699],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_161ab0cb24c6e73dbb42b0c0430952bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a8ce5ff99d69579aadc647cc3acaf06c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d2f2aed7d8d48e97b7b4462ddd3c035a = $(`<div id="html_d2f2aed7d8d48e97b7b4462ddd3c035a" style="width: 100.0%; height: 100.0%;">🏭 WH041</div>`)[0];
+                popup_a8ce5ff99d69579aadc647cc3acaf06c.setContent(html_d2f2aed7d8d48e97b7b4462ddd3c035a);
+            
+        
+
+        marker_37c3ceba2f8b6cf9838fdac10f5a976f.bindPopup(popup_a8ce5ff99d69579aadc647cc3acaf06c)
+        ;
+
+        
+    
+    
+                marker_37c3ceba2f8b6cf9838fdac10f5a976f.setIcon(icon_161ab0cb24c6e73dbb42b0c0430952bc);
+            
+    
+            var marker_9e66e3ad148f326ad81f3a0615693250 = L.marker(
+                [10.7755, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_6c2789093da9f2b6ccc88ceada78e481 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f128696dab1fbc14719c3d1a26bb9aeb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9a1a50a512fe4347b6161d5056fb6d5d = $(`<div id="html_9a1a50a512fe4347b6161d5056fb6d5d" style="width: 100.0%; height: 100.0%;">🏭 WH042</div>`)[0];
+                popup_f128696dab1fbc14719c3d1a26bb9aeb.setContent(html_9a1a50a512fe4347b6161d5056fb6d5d);
+            
+        
+
+        marker_9e66e3ad148f326ad81f3a0615693250.bindPopup(popup_f128696dab1fbc14719c3d1a26bb9aeb)
+        ;
+
+        
+    
+    
+                marker_9e66e3ad148f326ad81f3a0615693250.setIcon(icon_6c2789093da9f2b6ccc88ceada78e481);
+            
+    
+            var marker_45b4a0707997d0e6607c37a4f28840d7 = L.marker(
+                [10.7805, 106.697],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_f3b96d2fd0ef224caf0583e0ec3f7ec3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e3f56c2e95915a67aaffc0e9c65349a5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f91ccdbf37bc2970baaacbf08ae7efe = $(`<div id="html_3f91ccdbf37bc2970baaacbf08ae7efe" style="width: 100.0%; height: 100.0%;">🏭 WH043</div>`)[0];
+                popup_e3f56c2e95915a67aaffc0e9c65349a5.setContent(html_3f91ccdbf37bc2970baaacbf08ae7efe);
+            
+        
+
+        marker_45b4a0707997d0e6607c37a4f28840d7.bindPopup(popup_e3f56c2e95915a67aaffc0e9c65349a5)
+        ;
+
+        
+    
+    
+                marker_45b4a0707997d0e6607c37a4f28840d7.setIcon(icon_f3b96d2fd0ef224caf0583e0ec3f7ec3);
+            
+    
+            var marker_db4e02d0dc8438b9bd81a3250e425d7c = L.marker(
+                [10.7692, 106.702],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_4d475d21da2301e097b2a97d9a9234a0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d8a7bf6e89af33d70b8f4241fee626ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81fce6dbbe76df3a20c0a4b54557e700 = $(`<div id="html_81fce6dbbe76df3a20c0a4b54557e700" style="width: 100.0%; height: 100.0%;">🏭 WH044</div>`)[0];
+                popup_d8a7bf6e89af33d70b8f4241fee626ba.setContent(html_81fce6dbbe76df3a20c0a4b54557e700);
+            
+        
+
+        marker_db4e02d0dc8438b9bd81a3250e425d7c.bindPopup(popup_d8a7bf6e89af33d70b8f4241fee626ba)
+        ;
+
+        
+    
+    
+                marker_db4e02d0dc8438b9bd81a3250e425d7c.setIcon(icon_4d475d21da2301e097b2a97d9a9234a0);
+            
+    
+            var marker_fa664a56123ee569fa38d09e9d144d10 = L.marker(
+                [10.7868, 106.691],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_90036e99bee8b9cf7064129d08fe9667 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_761e7f7f849d6710bbb53531f68f3976 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9e69ff6d03eab632c09c2a1b01469e9 = $(`<div id="html_a9e69ff6d03eab632c09c2a1b01469e9" style="width: 100.0%; height: 100.0%;">🏭 WH045</div>`)[0];
+                popup_761e7f7f849d6710bbb53531f68f3976.setContent(html_a9e69ff6d03eab632c09c2a1b01469e9);
+            
+        
+
+        marker_fa664a56123ee569fa38d09e9d144d10.bindPopup(popup_761e7f7f849d6710bbb53531f68f3976)
+        ;
+
+        
+    
+    
+                marker_fa664a56123ee569fa38d09e9d144d10.setIcon(icon_90036e99bee8b9cf7064129d08fe9667);
+            
+    
+            var marker_43814058adcd68fb72172085b74b2dfe = L.marker(
+                [10.7648, 106.711],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_0ad518a76d3949a004bdcf0bf03b8ff3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f046a206fb1082be8eba7acde08622f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_42b69e3540ba4f03af68188ca611a658 = $(`<div id="html_42b69e3540ba4f03af68188ca611a658" style="width: 100.0%; height: 100.0%;">🏭 WH046</div>`)[0];
+                popup_f046a206fb1082be8eba7acde08622f7.setContent(html_42b69e3540ba4f03af68188ca611a658);
+            
+        
+
+        marker_43814058adcd68fb72172085b74b2dfe.bindPopup(popup_f046a206fb1082be8eba7acde08622f7)
+        ;
+
+        
+    
+    
+                marker_43814058adcd68fb72172085b74b2dfe.setIcon(icon_0ad518a76d3949a004bdcf0bf03b8ff3);
+            
+    
+            var marker_7a53cc8b7bfd30735aa30ad1129e21b8 = L.marker(
+                [10.7832, 106.705],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_8123c01c23a87d6ffe880af3ebbb92d0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8160268cba5c37031819e956041107c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_161c12b768a9e98470041f22af7530a2 = $(`<div id="html_161c12b768a9e98470041f22af7530a2" style="width: 100.0%; height: 100.0%;">🏭 WH047</div>`)[0];
+                popup_8160268cba5c37031819e956041107c6.setContent(html_161c12b768a9e98470041f22af7530a2);
+            
+        
+
+        marker_7a53cc8b7bfd30735aa30ad1129e21b8.bindPopup(popup_8160268cba5c37031819e956041107c6)
+        ;
+
+        
+    
+    
+                marker_7a53cc8b7bfd30735aa30ad1129e21b8.setIcon(icon_8123c01c23a87d6ffe880af3ebbb92d0);
+            
+    
+            var marker_fa43cd4073c111a7e4eff95773b00d5d = L.marker(
+                [10.7708, 106.694],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_26f417558a8542cd057ab29acc80a274 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd06564586b13e7665548890c3382610 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e371528a984d54fafd442475b84b9064 = $(`<div id="html_e371528a984d54fafd442475b84b9064" style="width: 100.0%; height: 100.0%;">🏭 WH048</div>`)[0];
+                popup_fd06564586b13e7665548890c3382610.setContent(html_e371528a984d54fafd442475b84b9064);
+            
+        
+
+        marker_fa43cd4073c111a7e4eff95773b00d5d.bindPopup(popup_fd06564586b13e7665548890c3382610)
+        ;
+
+        
+    
+    
+                marker_fa43cd4073c111a7e4eff95773b00d5d.setIcon(icon_26f417558a8542cd057ab29acc80a274);
+            
+    
+            var marker_18fb818d2024e9259101626fab35dad5 = L.marker(
+                [10.7888, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_5dca54c30c82eded081bde9433f9fe43 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightblue",
+  "iconColor": "white",
+  "icon": "snowflake",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a98cc339540644e926e64c9b5c3a703e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a06ca1cfb787f9cff867190846a105a6 = $(`<div id="html_a06ca1cfb787f9cff867190846a105a6" style="width: 100.0%; height: 100.0%;">🏭 WH049</div>`)[0];
+                popup_a98cc339540644e926e64c9b5c3a703e.setContent(html_a06ca1cfb787f9cff867190846a105a6);
+            
+        
+
+        marker_18fb818d2024e9259101626fab35dad5.bindPopup(popup_a98cc339540644e926e64c9b5c3a703e)
+        ;
+
+        
+    
+    
+                marker_18fb818d2024e9259101626fab35dad5.setIcon(icon_5dca54c30c82eded081bde9433f9fe43);
+            
+    
+            var marker_144d54f149000d21262a1f0e75e74f48 = L.marker(
+                [10.7662, 106.709],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_3d0aeca6fc590effd37376ea7db26254 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warehouse",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c4eeebdb8fedfbc3162b9922fa9b5971 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dc3464a3d5b7aa02a7b769b690334740 = $(`<div id="html_dc3464a3d5b7aa02a7b769b690334740" style="width: 100.0%; height: 100.0%;">🏭 WH050</div>`)[0];
+                popup_c4eeebdb8fedfbc3162b9922fa9b5971.setContent(html_dc3464a3d5b7aa02a7b769b690334740);
+            
+        
+
+        marker_144d54f149000d21262a1f0e75e74f48.bindPopup(popup_c4eeebdb8fedfbc3162b9922fa9b5971)
+        ;
+
+        
+    
+    
+                marker_144d54f149000d21262a1f0e75e74f48.setIcon(icon_3d0aeca6fc590effd37376ea7db26254);
+            
+    
+            var marker_5afcb6e594e23fb4fea69b7b09870672 = L.marker(
+                [10.7795, 106.699],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_9c96cd86a1678dcd4fb04b6136f3f60c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ae11d63dc1009202f1aa2eac992efcf6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8fe82cb7a41af4193381fca911e64e7e = $(`<div id="html_8fe82cb7a41af4193381fca911e64e7e" style="width: 100.0%; height: 100.0%;">🛵 Nguyễn Văn An<br>⭐4.8</div>`)[0];
+                popup_ae11d63dc1009202f1aa2eac992efcf6.setContent(html_8fe82cb7a41af4193381fca911e64e7e);
+            
+        
+
+        marker_5afcb6e594e23fb4fea69b7b09870672.bindPopup(popup_ae11d63dc1009202f1aa2eac992efcf6)
+        ;
+
+        
+    
+    
+                marker_5afcb6e594e23fb4fea69b7b09870672.setIcon(icon_9c96cd86a1678dcd4fb04b6136f3f60c);
+            
+    
+            var marker_bc1394cd2850b009906bbaf4248d5241 = L.marker(
+                [10.775, 106.703],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_0b5a5ebb5668c7e79c313fa9934f754f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b5a3314fcf876364952e55fdfbe661b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_edae8ee4ec533c8c8ca8f13472e1200e = $(`<div id="html_edae8ee4ec533c8c8ca8f13472e1200e" style="width: 100.0%; height: 100.0%;">🛵 Trần Thị Bích<br>⭐4.9</div>`)[0];
+                popup_b5a3314fcf876364952e55fdfbe661b4.setContent(html_edae8ee4ec533c8c8ca8f13472e1200e);
+            
+        
+
+        marker_bc1394cd2850b009906bbaf4248d5241.bindPopup(popup_b5a3314fcf876364952e55fdfbe661b4)
+        ;
+
+        
+    
+    
+                marker_bc1394cd2850b009906bbaf4248d5241.setIcon(icon_0b5a5ebb5668c7e79c313fa9934f754f);
+            
+    
+            var marker_f3647a8d1d2a9cd4628845aab9adc35d = L.marker(
+                [10.782, 106.696],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_79f3b9a7f4ec4680716d7697b453c62c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a13031ba413b5866e1bcba5cfcfacef9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3d00404afaa3d5b651efc4ccfa43c9e = $(`<div id="html_f3d00404afaa3d5b651efc4ccfa43c9e" style="width: 100.0%; height: 100.0%;">🛵 Lê Văn Cường<br>⭐4.5</div>`)[0];
+                popup_a13031ba413b5866e1bcba5cfcfacef9.setContent(html_f3d00404afaa3d5b651efc4ccfa43c9e);
+            
+        
+
+        marker_f3647a8d1d2a9cd4628845aab9adc35d.bindPopup(popup_a13031ba413b5866e1bcba5cfcfacef9)
+        ;
+
+        
+    
+    
+                marker_f3647a8d1d2a9cd4628845aab9adc35d.setIcon(icon_79f3b9a7f4ec4680716d7697b453c62c);
+            
+    
+            var marker_19f7328e8dc118a86b9cdb649ec8495e = L.marker(
+                [10.7705, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_9fb7ae3970350d6097221da33c8365b6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3e6e10051f64f6fe8a1a2464bff60683 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37d2ac57af057a2ff4da0bdef00adbdc = $(`<div id="html_37d2ac57af057a2ff4da0bdef00adbdc" style="width: 100.0%; height: 100.0%;">🛵 Phạm Thị Dung<br>⭐4.7</div>`)[0];
+                popup_3e6e10051f64f6fe8a1a2464bff60683.setContent(html_37d2ac57af057a2ff4da0bdef00adbdc);
+            
+        
+
+        marker_19f7328e8dc118a86b9cdb649ec8495e.bindPopup(popup_3e6e10051f64f6fe8a1a2464bff60683)
+        ;
+
+        
+    
+    
+                marker_19f7328e8dc118a86b9cdb649ec8495e.setIcon(icon_9fb7ae3970350d6097221da33c8365b6);
+            
+    
+            var marker_464016f6660f91c01b84b886af21ea2a = L.marker(
+                [10.788, 106.692],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_8b2ab492305d9117392370138f79128e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_637897f6abd651ba01e385ed696d25ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0dc8e1c33649c3046208b582f7f69fa7 = $(`<div id="html_0dc8e1c33649c3046208b582f7f69fa7" style="width: 100.0%; height: 100.0%;">🛵 Hoàng Văn Em<br>⭐4.9</div>`)[0];
+                popup_637897f6abd651ba01e385ed696d25ba.setContent(html_0dc8e1c33649c3046208b582f7f69fa7);
+            
+        
+
+        marker_464016f6660f91c01b84b886af21ea2a.bindPopup(popup_637897f6abd651ba01e385ed696d25ba)
+        ;
+
+        
+    
+    
+                marker_464016f6660f91c01b84b886af21ea2a.setIcon(icon_8b2ab492305d9117392370138f79128e);
+            
+    
+            var marker_c533e516f5dfb722e580cbdca1e87f9f = L.marker(
+                [10.7665, 106.708],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_6a82791b305b6584714764370b694f41 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_27ed7cffe769cf5484530b82b8dcfaa1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_62db70d4359654f14dc048e8be68c772 = $(`<div id="html_62db70d4359654f14dc048e8be68c772" style="width: 100.0%; height: 100.0%;">🛵 Ngô Thị Phượng<br>⭐4.3</div>`)[0];
+                popup_27ed7cffe769cf5484530b82b8dcfaa1.setContent(html_62db70d4359654f14dc048e8be68c772);
+            
+        
+
+        marker_c533e516f5dfb722e580cbdca1e87f9f.bindPopup(popup_27ed7cffe769cf5484530b82b8dcfaa1)
+        ;
+
+        
+    
+    
+                marker_c533e516f5dfb722e580cbdca1e87f9f.setIcon(icon_6a82791b305b6584714764370b694f41);
+            
+    
+            var marker_967e460c4b779ac7290a635f3c363cf9 = L.marker(
+                [10.7855, 106.703],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_01b135075cbd5d2d04e8ecfb7dddef89 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72a2da651269f971366cf4963d311b15 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45114271c2e4f02b16a9adb448c98c3e = $(`<div id="html_45114271c2e4f02b16a9adb448c98c3e" style="width: 100.0%; height: 100.0%;">🛵 Đỗ Văn Giang<br>⭐4.6</div>`)[0];
+                popup_72a2da651269f971366cf4963d311b15.setContent(html_45114271c2e4f02b16a9adb448c98c3e);
+            
+        
+
+        marker_967e460c4b779ac7290a635f3c363cf9.bindPopup(popup_72a2da651269f971366cf4963d311b15)
+        ;
+
+        
+    
+    
+                marker_967e460c4b779ac7290a635f3c363cf9.setIcon(icon_01b135075cbd5d2d04e8ecfb7dddef89);
+            
+    
+            var marker_a0b424729e2d39c515bfae7353bb57d4 = L.marker(
+                [10.7735, 106.697],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_fa039a38f4cfefc057490a2cb5cb054a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8405e12ca7d394690237198bfd31e073 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_025679fa3b34d88c6ecc52f8f8763f5f = $(`<div id="html_025679fa3b34d88c6ecc52f8f8763f5f" style="width: 100.0%; height: 100.0%;">🛵 Bùi Thị Hoa<br>⭐4.4</div>`)[0];
+                popup_8405e12ca7d394690237198bfd31e073.setContent(html_025679fa3b34d88c6ecc52f8f8763f5f);
+            
+        
+
+        marker_a0b424729e2d39c515bfae7353bb57d4.bindPopup(popup_8405e12ca7d394690237198bfd31e073)
+        ;
+
+        
+    
+    
+                marker_a0b424729e2d39c515bfae7353bb57d4.setIcon(icon_fa039a38f4cfefc057490a2cb5cb054a);
+            
+    
+            var marker_9d38ff98541f78cb5a420caa7535536c = L.marker(
+                [10.78, 106.706],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_082556022e4a5de8d246cc8e535a1d8d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f4da5e91bd7f14da51e84f42cca6c64f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b283d58cb50ab4fa8939058b98be58b = $(`<div id="html_5b283d58cb50ab4fa8939058b98be58b" style="width: 100.0%; height: 100.0%;">🛵 Vũ Văn Hùng<br>⭐4.2</div>`)[0];
+                popup_f4da5e91bd7f14da51e84f42cca6c64f.setContent(html_5b283d58cb50ab4fa8939058b98be58b);
+            
+        
+
+        marker_9d38ff98541f78cb5a420caa7535536c.bindPopup(popup_f4da5e91bd7f14da51e84f42cca6c64f)
+        ;
+
+        
+    
+    
+                marker_9d38ff98541f78cb5a420caa7535536c.setIcon(icon_082556022e4a5de8d246cc8e535a1d8d);
+            
+    
+            var marker_2b4cd7613fcc2f6c56c7d1a6fb0abe26 = L.marker(
+                [10.768, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_29f736fb876169336ce7b90f6bdc2a08 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b4bc5855a22743f63d68ab7fe6af05b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_382f33b19ce5a812cf8e98b00739d775 = $(`<div id="html_382f33b19ce5a812cf8e98b00739d775" style="width: 100.0%; height: 100.0%;">🛵 Đặng Thị Hương<br>⭐5.0</div>`)[0];
+                popup_b4bc5855a22743f63d68ab7fe6af05b4.setContent(html_382f33b19ce5a812cf8e98b00739d775);
+            
+        
+
+        marker_2b4cd7613fcc2f6c56c7d1a6fb0abe26.bindPopup(popup_b4bc5855a22743f63d68ab7fe6af05b4)
+        ;
+
+        
+    
+    
+                marker_2b4cd7613fcc2f6c56c7d1a6fb0abe26.setIcon(icon_29f736fb876169336ce7b90f6bdc2a08);
+            
+    
+            var marker_4ad4602d9a8bac5feeefd24f705ef455 = L.marker(
+                [10.7765, 106.7],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_17808631023b69e0355921ff0410e56d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bcf9a293b6a692416e8eb9206431e7cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_160ec23bd969fb45e5f7573e933bb859 = $(`<div id="html_160ec23bd969fb45e5f7573e933bb859" style="width: 100.0%; height: 100.0%;">🛵 Trương Văn Khánh<br>⭐4.7</div>`)[0];
+                popup_bcf9a293b6a692416e8eb9206431e7cd.setContent(html_160ec23bd969fb45e5f7573e933bb859);
+            
+        
+
+        marker_4ad4602d9a8bac5feeefd24f705ef455.bindPopup(popup_bcf9a293b6a692416e8eb9206431e7cd)
+        ;
+
+        
+    
+    
+                marker_4ad4602d9a8bac5feeefd24f705ef455.setIcon(icon_17808631023b69e0355921ff0410e56d);
+            
+    
+            var marker_d94925ce93896a3861f6ebf3cf398517 = L.marker(
+                [10.7715, 106.704],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_91d4050e211818505cf5608c6862f61f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_be846865c27ebc1a5946398a9f377f52 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67a4e3507ca5e42404c30cfd6d340324 = $(`<div id="html_67a4e3507ca5e42404c30cfd6d340324" style="width: 100.0%; height: 100.0%;">🛵 Lý Thị Lan<br>⭐4.6</div>`)[0];
+                popup_be846865c27ebc1a5946398a9f377f52.setContent(html_67a4e3507ca5e42404c30cfd6d340324);
+            
+        
+
+        marker_d94925ce93896a3861f6ebf3cf398517.bindPopup(popup_be846865c27ebc1a5946398a9f377f52)
+        ;
+
+        
+    
+    
+                marker_d94925ce93896a3861f6ebf3cf398517.setIcon(icon_91d4050e211818505cf5608c6862f61f);
+            
+    
+            var marker_bc1161507c3e508a74ef4872b6a33b8c = L.marker(
+                [10.7835, 106.695],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_1e328fbf7afd0322534dc8db9cba303e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_de2245d630ada51072f831c09ac50543 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_97a775a785294d03b2b5b7925a9241cc = $(`<div id="html_97a775a785294d03b2b5b7925a9241cc" style="width: 100.0%; height: 100.0%;">🛵 Mai Văn Minh<br>⭐4.8</div>`)[0];
+                popup_de2245d630ada51072f831c09ac50543.setContent(html_97a775a785294d03b2b5b7925a9241cc);
+            
+        
+
+        marker_bc1161507c3e508a74ef4872b6a33b8c.bindPopup(popup_de2245d630ada51072f831c09ac50543)
+        ;
+
+        
+    
+    
+                marker_bc1161507c3e508a74ef4872b6a33b8c.setIcon(icon_1e328fbf7afd0322534dc8db9cba303e);
+            
+    
+            var marker_18f7e1a9254544a3bc80ddeb43493c49 = L.marker(
+                [10.769, 106.702],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_aba180e590dc57bbaf3c742282347ba8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_78b7698555282c02b0cbce63518ff3a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_460e0604b7b8e0433266aa6d4513c21d = $(`<div id="html_460e0604b7b8e0433266aa6d4513c21d" style="width: 100.0%; height: 100.0%;">🛵 Hồ Thị Ngọc<br>⭐4.5</div>`)[0];
+                popup_78b7698555282c02b0cbce63518ff3a9.setContent(html_460e0604b7b8e0433266aa6d4513c21d);
+            
+        
+
+        marker_18f7e1a9254544a3bc80ddeb43493c49.bindPopup(popup_78b7698555282c02b0cbce63518ff3a9)
+        ;
+
+        
+    
+    
+                marker_18f7e1a9254544a3bc80ddeb43493c49.setIcon(icon_aba180e590dc57bbaf3c742282347ba8);
+            
+    
+            var marker_79968fc0a121d7562abd62457073fe8d = L.marker(
+                [10.787, 106.691],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_fda8af95079143364f4002656a391d47 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_afb7ae5d4a18417ebc1a2f2636ea7952 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c2ba2a7a2e2ec698cd0f3f8d8642e0d2 = $(`<div id="html_c2ba2a7a2e2ec698cd0f3f8d8642e0d2" style="width: 100.0%; height: 100.0%;">🛵 Đinh Văn Phúc<br>⭐4.4</div>`)[0];
+                popup_afb7ae5d4a18417ebc1a2f2636ea7952.setContent(html_c2ba2a7a2e2ec698cd0f3f8d8642e0d2);
+            
+        
+
+        marker_79968fc0a121d7562abd62457073fe8d.bindPopup(popup_afb7ae5d4a18417ebc1a2f2636ea7952)
+        ;
+
+        
+    
+    
+                marker_79968fc0a121d7562abd62457073fe8d.setIcon(icon_fda8af95079143364f4002656a391d47);
+            
+    
+            var marker_14cfa9ab9400a195a49c866e2f3f3ecc = L.marker(
+                [10.765, 106.709],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_1619f281c3134350fcd889236b0a9267 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4046fbcab64c03a52187ace2af34686b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d8c0e92d41cde6efe3447577b0dfb03 = $(`<div id="html_8d8c0e92d41cde6efe3447577b0dfb03" style="width: 100.0%; height: 100.0%;">🛵 Phan Thị Quyên<br>⭐4.9</div>`)[0];
+                popup_4046fbcab64c03a52187ace2af34686b.setContent(html_8d8c0e92d41cde6efe3447577b0dfb03);
+            
+        
+
+        marker_14cfa9ab9400a195a49c866e2f3f3ecc.bindPopup(popup_4046fbcab64c03a52187ace2af34686b)
+        ;
+
+        
+    
+    
+                marker_14cfa9ab9400a195a49c866e2f3f3ecc.setIcon(icon_1619f281c3134350fcd889236b0a9267);
+            
+    
+            var marker_8185b9b27c2cca021849ed6f0174ba5f = L.marker(
+                [10.784, 106.704],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_75d1a4b5015fbb5833c7bccd983cca89 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f9727aaf9a98d4d88ae75e5921016fed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ae5574e16ad2cbaea00d4b749bc2292b = $(`<div id="html_ae5574e16ad2cbaea00d4b749bc2292b" style="width: 100.0%; height: 100.0%;">🛵 Chu Văn Sơn<br>⭐4.6</div>`)[0];
+                popup_f9727aaf9a98d4d88ae75e5921016fed.setContent(html_ae5574e16ad2cbaea00d4b749bc2292b);
+            
+        
+
+        marker_8185b9b27c2cca021849ed6f0174ba5f.bindPopup(popup_f9727aaf9a98d4d88ae75e5921016fed)
+        ;
+
+        
+    
+    
+                marker_8185b9b27c2cca021849ed6f0174ba5f.setIcon(icon_75d1a4b5015fbb5833c7bccd983cca89);
+            
+    
+            var marker_dfc8d388a5f8ba0d4259c858b0ef46f6 = L.marker(
+                [10.772, 106.695],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_93660fa61d1c3c32665d087f9a1b93a2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_471071450931354612cc9d9cabad3c80 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ae1207f0534251716c29157fec712459 = $(`<div id="html_ae1207f0534251716c29157fec712459" style="width: 100.0%; height: 100.0%;">🛵 Tạ Thị Thảo<br>⭐4.5</div>`)[0];
+                popup_471071450931354612cc9d9cabad3c80.setContent(html_ae1207f0534251716c29157fec712459);
+            
+        
+
+        marker_dfc8d388a5f8ba0d4259c858b0ef46f6.bindPopup(popup_471071450931354612cc9d9cabad3c80)
+        ;
+
+        
+    
+    
+                marker_dfc8d388a5f8ba0d4259c858b0ef46f6.setIcon(icon_93660fa61d1c3c32665d087f9a1b93a2);
+            
+    
+            var marker_890b7c9c69b6a47c941fd28b1091ae56 = L.marker(
+                [10.789, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_90c8f5d9c4db81bb679c0dbc2a36ff7c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e708b7276ef20a0424a6e67997dab435 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21b62dc7d1788644f75e2488867a5af6 = $(`<div id="html_21b62dc7d1788644f75e2488867a5af6" style="width: 100.0%; height: 100.0%;">🛵 Triệu Văn Thành<br>⭐3.9</div>`)[0];
+                popup_e708b7276ef20a0424a6e67997dab435.setContent(html_21b62dc7d1788644f75e2488867a5af6);
+            
+        
+
+        marker_890b7c9c69b6a47c941fd28b1091ae56.bindPopup(popup_e708b7276ef20a0424a6e67997dab435)
+        ;
+
+        
+    
+    
+                marker_890b7c9c69b6a47c941fd28b1091ae56.setIcon(icon_90c8f5d9c4db81bb679c0dbc2a36ff7c);
+            
+    
+            var marker_0165e5a75bab8d96a1ec1051e4d67c41 = L.marker(
+                [10.7675, 106.707],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_47305e13ae5ec9c669c2c6e4da197b71 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19dfdd61b218f14e9995c19a18311665 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9037b79d20c49908ef557a6a489a80a0 = $(`<div id="html_9037b79d20c49908ef557a6a489a80a0" style="width: 100.0%; height: 100.0%;">🛵 La Thị Thu<br>⭐4.8</div>`)[0];
+                popup_19dfdd61b218f14e9995c19a18311665.setContent(html_9037b79d20c49908ef557a6a489a80a0);
+            
+        
+
+        marker_0165e5a75bab8d96a1ec1051e4d67c41.bindPopup(popup_19dfdd61b218f14e9995c19a18311665)
+        ;
+
+        
+    
+    
+                marker_0165e5a75bab8d96a1ec1051e4d67c41.setIcon(icon_47305e13ae5ec9c669c2c6e4da197b71);
+            
+    
+            var marker_1517de5fe4332ccd39fb414cfd2101d4 = L.marker(
+                [10.7775, 106.698],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_7c36c534a1515e5e2e1837930ea89412 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f4480d6d6524c2253e1f2e1009073880 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_208ebd0c670a620871c8403174f5fabc = $(`<div id="html_208ebd0c670a620871c8403174f5fabc" style="width: 100.0%; height: 100.0%;">🛵 Đoàn Văn Toàn<br>⭐4.7</div>`)[0];
+                popup_f4480d6d6524c2253e1f2e1009073880.setContent(html_208ebd0c670a620871c8403174f5fabc);
+            
+        
+
+        marker_1517de5fe4332ccd39fb414cfd2101d4.bindPopup(popup_f4480d6d6524c2253e1f2e1009073880)
+        ;
+
+        
+    
+    
+                marker_1517de5fe4332ccd39fb414cfd2101d4.setIcon(icon_7c36c534a1515e5e2e1837930ea89412);
+            
+    
+            var marker_4450948f4bf4a084fb3be5664035dcbb = L.marker(
+                [10.7745, 106.702],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_f37a8b8ced2f9b261145b729e4e76688 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1ab62c9d2408b8a4a2aee85e279effce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_db85a6b0b3a19992945a91804a6ba2ca = $(`<div id="html_db85a6b0b3a19992945a91804a6ba2ca" style="width: 100.0%; height: 100.0%;">🛵 Kiều Thị Trang<br>⭐4.6</div>`)[0];
+                popup_1ab62c9d2408b8a4a2aee85e279effce.setContent(html_db85a6b0b3a19992945a91804a6ba2ca);
+            
+        
+
+        marker_4450948f4bf4a084fb3be5664035dcbb.bindPopup(popup_1ab62c9d2408b8a4a2aee85e279effce)
+        ;
+
+        
+    
+    
+                marker_4450948f4bf4a084fb3be5664035dcbb.setIcon(icon_f37a8b8ced2f9b261145b729e4e76688);
+            
+    
+            var marker_a14d0fc674d4ba51a999ddeaca9f9d92 = L.marker(
+                [10.7815, 106.697],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_b80c98fec8c52bad2b1dfbf7599a2e09 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a025d50791964e24ec35a724c4d1cbf0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e2960cb3b787208bd57f094f4adeb01 = $(`<div id="html_4e2960cb3b787208bd57f094f4adeb01" style="width: 100.0%; height: 100.0%;">🛵 Lương Văn Trung<br>⭐4.5</div>`)[0];
+                popup_a025d50791964e24ec35a724c4d1cbf0.setContent(html_4e2960cb3b787208bd57f094f4adeb01);
+            
+        
+
+        marker_a14d0fc674d4ba51a999ddeaca9f9d92.bindPopup(popup_a025d50791964e24ec35a724c4d1cbf0)
+        ;
+
+        
+    
+    
+                marker_a14d0fc674d4ba51a999ddeaca9f9d92.setIcon(icon_b80c98fec8c52bad2b1dfbf7599a2e09);
+            
+    
+            var marker_2819dad806f92b9ccacecab7654db45a = L.marker(
+                [10.7685, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_1470d51f5a1b501d1919f6ed8aee19d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_05ceeb17891166bc1d084c252f5884f9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e72942c0a5571e437e575adaec91f040 = $(`<div id="html_e72942c0a5571e437e575adaec91f040" style="width: 100.0%; height: 100.0%;">🛵 Vương Thị Tuyết<br>⭐4.3</div>`)[0];
+                popup_05ceeb17891166bc1d084c252f5884f9.setContent(html_e72942c0a5571e437e575adaec91f040);
+            
+        
+
+        marker_2819dad806f92b9ccacecab7654db45a.bindPopup(popup_05ceeb17891166bc1d084c252f5884f9)
+        ;
+
+        
+    
+    
+                marker_2819dad806f92b9ccacecab7654db45a.setIcon(icon_1470d51f5a1b501d1919f6ed8aee19d9);
+            
+    
+            var marker_475b3b76341d709c07b4febb774384b9 = L.marker(
+                [10.7865, 106.69],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_bc6eec9e2771c3620875a3687f81ffaf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc83c173ede9a9a91be3c435f89a8bb4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc97ddcfc7d1c45dfd1bc27879f1a747 = $(`<div id="html_fc97ddcfc7d1c45dfd1bc27879f1a747" style="width: 100.0%; height: 100.0%;">🛵 Hà Văn Việt<br>⭐4.9</div>`)[0];
+                popup_dc83c173ede9a9a91be3c435f89a8bb4.setContent(html_fc97ddcfc7d1c45dfd1bc27879f1a747);
+            
+        
+
+        marker_475b3b76341d709c07b4febb774384b9.bindPopup(popup_dc83c173ede9a9a91be3c435f89a8bb4)
+        ;
+
+        
+    
+    
+                marker_475b3b76341d709c07b4febb774384b9.setIcon(icon_bc6eec9e2771c3620875a3687f81ffaf);
+            
+    
+            var marker_d32b1f8ad4ec7d5865f48a5b47827ae7 = L.marker(
+                [10.7645, 106.71],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_5349eb7f755aaef1ed8c3c3a9a0bbc5f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1c12264bbc8f167dbf3fdee071f88a54 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5ff151519de2af0c7e984f10fb703016 = $(`<div id="html_5ff151519de2af0c7e984f10fb703016" style="width: 100.0%; height: 100.0%;">🛵 Thái Thị Xuân<br>⭐4.7</div>`)[0];
+                popup_1c12264bbc8f167dbf3fdee071f88a54.setContent(html_5ff151519de2af0c7e984f10fb703016);
+            
+        
+
+        marker_d32b1f8ad4ec7d5865f48a5b47827ae7.bindPopup(popup_1c12264bbc8f167dbf3fdee071f88a54)
+        ;
+
+        
+    
+    
+                marker_d32b1f8ad4ec7d5865f48a5b47827ae7.setIcon(icon_5349eb7f755aaef1ed8c3c3a9a0bbc5f);
+            
+    
+            var marker_1200a0cb14a75a4c137b4d099d66cc9e = L.marker(
+                [10.783, 106.705],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_01e78bcb1a1c10fce8bb45cacf1a5d66 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6d2b7cd2b07232beeeb71c72ab7da8cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f26537bb95cc1c938ddd19f39fecf10 = $(`<div id="html_5f26537bb95cc1c938ddd19f39fecf10" style="width: 100.0%; height: 100.0%;">🛵 Lâm Văn Anh<br>⭐4.6</div>`)[0];
+                popup_6d2b7cd2b07232beeeb71c72ab7da8cd.setContent(html_5f26537bb95cc1c938ddd19f39fecf10);
+            
+        
+
+        marker_1200a0cb14a75a4c137b4d099d66cc9e.bindPopup(popup_6d2b7cd2b07232beeeb71c72ab7da8cd)
+        ;
+
+        
+    
+    
+                marker_1200a0cb14a75a4c137b4d099d66cc9e.setIcon(icon_01e78bcb1a1c10fce8bb45cacf1a5d66);
+            
+    
+            var marker_e0e908a7384cf82f3b128b9ccf5ad4fc = L.marker(
+                [10.77, 106.694],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_0caff4c6415d85454416826147bc37e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f68c4ef137e1bf9b73e60f37df7ec34e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_80b83a52960432158d7b00d74f04a248 = $(`<div id="html_80b83a52960432158d7b00d74f04a248" style="width: 100.0%; height: 100.0%;">🛵 Giáp Thị Bình<br>⭐4.8</div>`)[0];
+                popup_f68c4ef137e1bf9b73e60f37df7ec34e.setContent(html_80b83a52960432158d7b00d74f04a248);
+            
+        
+
+        marker_e0e908a7384cf82f3b128b9ccf5ad4fc.bindPopup(popup_f68c4ef137e1bf9b73e60f37df7ec34e)
+        ;
+
+        
+    
+    
+                marker_e0e908a7384cf82f3b128b9ccf5ad4fc.setIcon(icon_0caff4c6415d85454416826147bc37e4);
+            
+    
+            var marker_5d9c0f484bf4b5ec8b3311a721310c8a = L.marker(
+                [10.7885, 106.692],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_3a3790b8d7ed17c3712e6b3c4127326b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_07a3a5f6b5285e31f496daa8d07980c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92bdde19e8f1ec093b050c1583fe47f4 = $(`<div id="html_92bdde19e8f1ec093b050c1583fe47f4" style="width: 100.0%; height: 100.0%;">🛵 Uông Văn Cảnh<br>⭐3.8</div>`)[0];
+                popup_07a3a5f6b5285e31f496daa8d07980c4.setContent(html_92bdde19e8f1ec093b050c1583fe47f4);
+            
+        
+
+        marker_5d9c0f484bf4b5ec8b3311a721310c8a.bindPopup(popup_07a3a5f6b5285e31f496daa8d07980c4)
+        ;
+
+        
+    
+    
+                marker_5d9c0f484bf4b5ec8b3311a721310c8a.setIcon(icon_3a3790b8d7ed17c3712e6b3c4127326b);
+            
+    
+            var marker_24aebd9f61448d468be617100a3f04d5 = L.marker(
+                [10.766, 106.709],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_24455066f1baab4831324501773fb17f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ec78c35f34865de1c5c2ad1e7d23d2c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e46a428808f815d57023b491c44e591 = $(`<div id="html_1e46a428808f815d57023b491c44e591" style="width: 100.0%; height: 100.0%;">🛵 Quách Thị Duyên<br>⭐4.5</div>`)[0];
+                popup_ec78c35f34865de1c5c2ad1e7d23d2c1.setContent(html_1e46a428808f815d57023b491c44e591);
+            
+        
+
+        marker_24aebd9f61448d468be617100a3f04d5.bindPopup(popup_ec78c35f34865de1c5c2ad1e7d23d2c1)
+        ;
+
+        
+    
+    
+                marker_24aebd9f61448d468be617100a3f04d5.setIcon(icon_24455066f1baab4831324501773fb17f);
+            
+    
+            var marker_329f53e4aadcaf46a382522c0178dfcc = L.marker(
+                [10.7785, 106.698],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_b64222b50824e97f9481dd649f716af2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0525a3bcfba4844d47d2ea7e5f267110 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17b8a759549f57f2c0dfe13d7fc31818 = $(`<div id="html_17b8a759549f57f2c0dfe13d7fc31818" style="width: 100.0%; height: 100.0%;">🛵 Tăng Văn Đức<br>⭐4.7</div>`)[0];
+                popup_0525a3bcfba4844d47d2ea7e5f267110.setContent(html_17b8a759549f57f2c0dfe13d7fc31818);
+            
+        
+
+        marker_329f53e4aadcaf46a382522c0178dfcc.bindPopup(popup_0525a3bcfba4844d47d2ea7e5f267110)
+        ;
+
+        
+    
+    
+                marker_329f53e4aadcaf46a382522c0178dfcc.setIcon(icon_b64222b50824e97f9481dd649f716af2);
+            
+    
+            var marker_7d1f11de5ad48a3a5b25490c7378d879 = L.marker(
+                [10.773, 106.703],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_d1bd62108a500dae6820245f3037ddf3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8148266ca14dc01f8682633f297dcb79 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_120e733ab1501316d31ece72d1c6670e = $(`<div id="html_120e733ab1501316d31ece72d1c6670e" style="width: 100.0%; height: 100.0%;">🛵 Ninh Thị Hạnh<br>⭐4.6</div>`)[0];
+                popup_8148266ca14dc01f8682633f297dcb79.setContent(html_120e733ab1501316d31ece72d1c6670e);
+            
+        
+
+        marker_7d1f11de5ad48a3a5b25490c7378d879.bindPopup(popup_8148266ca14dc01f8682633f297dcb79)
+        ;
+
+        
+    
+    
+                marker_7d1f11de5ad48a3a5b25490c7378d879.setIcon(icon_d1bd62108a500dae6820245f3037ddf3);
+            
+    
+            var marker_265c33286970c6723c48733c15431c8f = L.marker(
+                [10.7825, 106.695],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_69dddc14f4c18f664bec2509367a16fe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1325833226b4f313cae41d7e0f3522a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7d68126c3385b611bfbdfa3f294abaee = $(`<div id="html_7d68126c3385b611bfbdfa3f294abaee" style="width: 100.0%; height: 100.0%;">🛵 Mạc Văn Hiếu<br>⭐4.4</div>`)[0];
+                popup_1325833226b4f313cae41d7e0f3522a2.setContent(html_7d68126c3385b611bfbdfa3f294abaee);
+            
+        
+
+        marker_265c33286970c6723c48733c15431c8f.bindPopup(popup_1325833226b4f313cae41d7e0f3522a2)
+        ;
+
+        
+    
+    
+                marker_265c33286970c6723c48733c15431c8f.setIcon(icon_69dddc14f4c18f664bec2509367a16fe);
+            
+    
+            var marker_90918d8d8136e98e9855c238d0c1d460 = L.marker(
+                [10.7695, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_63fad5d3d0f848f5348c33fcfc81d410 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da49acf8251e4db3e1261abf29a7ea18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_34bb8f3119d712296ad6cce745093418 = $(`<div id="html_34bb8f3119d712296ad6cce745093418" style="width: 100.0%; height: 100.0%;">🛵 Khổng Thị Hồng<br>⭐4.9</div>`)[0];
+                popup_da49acf8251e4db3e1261abf29a7ea18.setContent(html_34bb8f3119d712296ad6cce745093418);
+            
+        
+
+        marker_90918d8d8136e98e9855c238d0c1d460.bindPopup(popup_da49acf8251e4db3e1261abf29a7ea18)
+        ;
+
+        
+    
+    
+                marker_90918d8d8136e98e9855c238d0c1d460.setIcon(icon_63fad5d3d0f848f5348c33fcfc81d410);
+            
+    
+            var marker_28b00b91ea3a9a55ef2a76ca08160872 = L.marker(
+                [10.7875, 106.691],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_fa7d8cef23b681c0f9f9291f8f8c0193 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e978045a5d230349cf455dfc6960861 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_651fe7cadced0fcf3ffdf2433b824d06 = $(`<div id="html_651fe7cadced0fcf3ffdf2433b824d06" style="width: 100.0%; height: 100.0%;">🛵 Lưu Văn Huy<br>⭐4.5</div>`)[0];
+                popup_6e978045a5d230349cf455dfc6960861.setContent(html_651fe7cadced0fcf3ffdf2433b824d06);
+            
+        
+
+        marker_28b00b91ea3a9a55ef2a76ca08160872.bindPopup(popup_6e978045a5d230349cf455dfc6960861)
+        ;
+
+        
+    
+    
+                marker_28b00b91ea3a9a55ef2a76ca08160872.setIcon(icon_fa7d8cef23b681c0f9f9291f8f8c0193);
+            
+    
+            var marker_38cc9f9a445c7968a9c59f1168551741 = L.marker(
+                [10.7655, 106.71],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_74b0452c3031647b8b87dc2eb7ff0c88 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6d54b584e868598f2e63aae5f2d4d706 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de80330eb54168a15b414ca31771b686 = $(`<div id="html_de80330eb54168a15b414ca31771b686" style="width: 100.0%; height: 100.0%;">🛵 Tào Thị Linh<br>⭐4.3</div>`)[0];
+                popup_6d54b584e868598f2e63aae5f2d4d706.setContent(html_de80330eb54168a15b414ca31771b686);
+            
+        
+
+        marker_38cc9f9a445c7968a9c59f1168551741.bindPopup(popup_6d54b584e868598f2e63aae5f2d4d706)
+        ;
+
+        
+    
+    
+                marker_38cc9f9a445c7968a9c59f1168551741.setIcon(icon_74b0452c3031647b8b87dc2eb7ff0c88);
+            
+    
+            var marker_085fb15d4d0f57a010dfc254f8c7c8e1 = L.marker(
+                [10.7845, 106.704],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_a250c9f114ef749c3f968155b77c4ead = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ed028dd1b1a29b77c0c62b5a47a79413 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_36851277f18861ae623a045fb1622091 = $(`<div id="html_36851277f18861ae623a045fb1622091" style="width: 100.0%; height: 100.0%;">🛵 Phùng Văn Lộc<br>⭐5.0</div>`)[0];
+                popup_ed028dd1b1a29b77c0c62b5a47a79413.setContent(html_36851277f18861ae623a045fb1622091);
+            
+        
+
+        marker_085fb15d4d0f57a010dfc254f8c7c8e1.bindPopup(popup_ed028dd1b1a29b77c0c62b5a47a79413)
+        ;
+
+        
+    
+    
+                marker_085fb15d4d0f57a010dfc254f8c7c8e1.setIcon(icon_a250c9f114ef749c3f968155b77c4ead);
+            
+    
+            var marker_7133cfc192400afbb10dce92a5d838a5 = L.marker(
+                [10.771, 106.696],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_7578de58a9379adbd6abb02eb98871b5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0876aa697ba60e71faac23d65c811578 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1003e50ded177ff17c9a07cf75a84d0a = $(`<div id="html_1003e50ded177ff17c9a07cf75a84d0a" style="width: 100.0%; height: 100.0%;">🛵 Trịnh Thị Mai<br>⭐4.6</div>`)[0];
+                popup_0876aa697ba60e71faac23d65c811578.setContent(html_1003e50ded177ff17c9a07cf75a84d0a);
+            
+        
+
+        marker_7133cfc192400afbb10dce92a5d838a5.bindPopup(popup_0876aa697ba60e71faac23d65c811578)
+        ;
+
+        
+    
+    
+                marker_7133cfc192400afbb10dce92a5d838a5.setIcon(icon_7578de58a9379adbd6abb02eb98871b5);
+            
+    
+            var marker_baba745745d5e7c55a5fa04a1099579a = L.marker(
+                [10.7895, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_3a19ffa8544b8674134d0d56aceba66d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0e17aeaa48b0690b4b4d21a65d5b91a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fbd5a0f6c2ec99e40d0337320b577689 = $(`<div id="html_fbd5a0f6c2ec99e40d0337320b577689" style="width: 100.0%; height: 100.0%;">🛵 Hứa Văn Nam<br>⭐4.0</div>`)[0];
+                popup_0e17aeaa48b0690b4b4d21a65d5b91a9.setContent(html_fbd5a0f6c2ec99e40d0337320b577689);
+            
+        
+
+        marker_baba745745d5e7c55a5fa04a1099579a.bindPopup(popup_0e17aeaa48b0690b4b4d21a65d5b91a9)
+        ;
+
+        
+    
+    
+                marker_baba745745d5e7c55a5fa04a1099579a.setIcon(icon_3a19ffa8544b8674134d0d56aceba66d);
+            
+    
+            var marker_d1043bbb61a44ddbf170aecb8ab29755 = L.marker(
+                [10.767, 106.706],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_fcfae1bd71b48795140d8fe0a93643e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d4d1f7aa8f6cf3561dfc38a3117e266c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9e19f795c573ddf9d5e4af06826b8fb1 = $(`<div id="html_9e19f795c573ddf9d5e4af06826b8fb1" style="width: 100.0%; height: 100.0%;">🛵 Lại Thị Ngân<br>⭐4.8</div>`)[0];
+                popup_d4d1f7aa8f6cf3561dfc38a3117e266c.setContent(html_9e19f795c573ddf9d5e4af06826b8fb1);
+            
+        
+
+        marker_d1043bbb61a44ddbf170aecb8ab29755.bindPopup(popup_d4d1f7aa8f6cf3561dfc38a3117e266c)
+        ;
+
+        
+    
+    
+                marker_d1043bbb61a44ddbf170aecb8ab29755.setIcon(icon_fcfae1bd71b48795140d8fe0a93643e9);
+            
+    
+            var marker_4ddc4db53279767715c1429e1ed27894 = L.marker(
+                [10.776, 106.699],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_687ee162f345a6c402ae8ee53902eca1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0983b32cf47f30f35881f610dde7e0e9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8663ad285d86cb5f8ed060394e56e03d = $(`<div id="html_8663ad285d86cb5f8ed060394e56e03d" style="width: 100.0%; height: 100.0%;">🛵 Cù Văn Phong<br>⭐4.7</div>`)[0];
+                popup_0983b32cf47f30f35881f610dde7e0e9.setContent(html_8663ad285d86cb5f8ed060394e56e03d);
+            
+        
+
+        marker_4ddc4db53279767715c1429e1ed27894.bindPopup(popup_0983b32cf47f30f35881f610dde7e0e9)
+        ;
+
+        
+    
+    
+                marker_4ddc4db53279767715c1429e1ed27894.setIcon(icon_687ee162f345a6c402ae8ee53902eca1);
+            
+    
+            var marker_72b4350e4dc6605907863038adece279 = L.marker(
+                [10.7755, 106.701],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_4c0e0d0b0a113249e472fff6273606ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3804fd33e9496ba19647a6d2427ac5ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf01dcbbef16cbbc7a9d51047530a0b8 = $(`<div id="html_bf01dcbbef16cbbc7a9d51047530a0b8" style="width: 100.0%; height: 100.0%;">🛵 Thạch Thị Phương<br>⭐4.5</div>`)[0];
+                popup_3804fd33e9496ba19647a6d2427ac5ef.setContent(html_bf01dcbbef16cbbc7a9d51047530a0b8);
+            
+        
+
+        marker_72b4350e4dc6605907863038adece279.bindPopup(popup_3804fd33e9496ba19647a6d2427ac5ef)
+        ;
+
+        
+    
+    
+                marker_72b4350e4dc6605907863038adece279.setIcon(icon_4c0e0d0b0a113249e472fff6273606ae);
+            
+    
+            var marker_abe3d35950ff28c26f08df17699a7edf = L.marker(
+                [10.7805, 106.697],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_1c019617518497846b06e64ea5d343c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_28248b5321cf9556bf2a3683cbe3fa31 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_64a2949bbeb95cc41054ab15a0762aad = $(`<div id="html_64a2949bbeb95cc41054ab15a0762aad" style="width: 100.0%; height: 100.0%;">🛵 Nông Văn Quang<br>⭐4.6</div>`)[0];
+                popup_28248b5321cf9556bf2a3683cbe3fa31.setContent(html_64a2949bbeb95cc41054ab15a0762aad);
+            
+        
+
+        marker_abe3d35950ff28c26f08df17699a7edf.bindPopup(popup_28248b5321cf9556bf2a3683cbe3fa31)
+        ;
+
+        
+    
+    
+                marker_abe3d35950ff28c26f08df17699a7edf.setIcon(icon_1c019617518497846b06e64ea5d343c9);
+            
+    
+            var marker_9f98f075dbba996a5b3618d5e5e4712f = L.marker(
+                [10.7692, 106.702],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_ac5c9fc2d741119b98e160f49d3ca2f3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ec818413d28aa34296b4f0cb36c2d549 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_964eb1aefd2f4eb9b422d01620971dd4 = $(`<div id="html_964eb1aefd2f4eb9b422d01620971dd4" style="width: 100.0%; height: 100.0%;">🛵 Lục Thị Sen<br>⭐4.7</div>`)[0];
+                popup_ec818413d28aa34296b4f0cb36c2d549.setContent(html_964eb1aefd2f4eb9b422d01620971dd4);
+            
+        
+
+        marker_9f98f075dbba996a5b3618d5e5e4712f.bindPopup(popup_ec818413d28aa34296b4f0cb36c2d549)
+        ;
+
+        
+    
+    
+                marker_9f98f075dbba996a5b3618d5e5e4712f.setIcon(icon_ac5c9fc2d741119b98e160f49d3ca2f3);
+            
+    
+            var marker_f897716cadf518ba125e3d356d3a7936 = L.marker(
+                [10.7868, 106.691],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_990072389036523a965e2454d42e878c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a1f0ff456d9c9c51e1d533fa559a144a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d1a4e4b71b831071b0377f906cf99e23 = $(`<div id="html_d1a4e4b71b831071b0377f906cf99e23" style="width: 100.0%; height: 100.0%;">🛵 Dương Văn Sinh<br>⭐4.4</div>`)[0];
+                popup_a1f0ff456d9c9c51e1d533fa559a144a.setContent(html_d1a4e4b71b831071b0377f906cf99e23);
+            
+        
+
+        marker_f897716cadf518ba125e3d356d3a7936.bindPopup(popup_a1f0ff456d9c9c51e1d533fa559a144a)
+        ;
+
+        
+    
+    
+                marker_f897716cadf518ba125e3d356d3a7936.setIcon(icon_990072389036523a965e2454d42e878c);
+            
+    
+            var marker_8567be3479f2adcc01025bb449686a84 = L.marker(
+                [10.7648, 106.711],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_da8a39043b5da0bdb34d06b728efa81b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0c978689065e45e82c483c6051898738 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_958a1e9d1ccf2b41a523fcecc97e96c6 = $(`<div id="html_958a1e9d1ccf2b41a523fcecc97e96c6" style="width: 100.0%; height: 100.0%;">🛵 Viên Thị Tâm<br>⭐4.9</div>`)[0];
+                popup_0c978689065e45e82c483c6051898738.setContent(html_958a1e9d1ccf2b41a523fcecc97e96c6);
+            
+        
+
+        marker_8567be3479f2adcc01025bb449686a84.bindPopup(popup_0c978689065e45e82c483c6051898738)
+        ;
+
+        
+    
+    
+                marker_8567be3479f2adcc01025bb449686a84.setIcon(icon_da8a39043b5da0bdb34d06b728efa81b);
+            
+    
+            var marker_1528862adeeed5be5d19b56a7ecfcf96 = L.marker(
+                [10.7832, 106.705],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_488e8652e853826626e15034d8d7fee2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f6825a7b4b53a348eca3de8703b5ed9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bfc0fcc205a78343ab55e61190c07b9e = $(`<div id="html_bfc0fcc205a78343ab55e61190c07b9e" style="width: 100.0%; height: 100.0%;">🛵 Sầm Văn Tín<br>⭐4.5</div>`)[0];
+                popup_9f6825a7b4b53a348eca3de8703b5ed9.setContent(html_bfc0fcc205a78343ab55e61190c07b9e);
+            
+        
+
+        marker_1528862adeeed5be5d19b56a7ecfcf96.bindPopup(popup_9f6825a7b4b53a348eca3de8703b5ed9)
+        ;
+
+        
+    
+    
+                marker_1528862adeeed5be5d19b56a7ecfcf96.setIcon(icon_488e8652e853826626e15034d8d7fee2);
+            
+    
+            var marker_2bc7c8d782d169006040d27148e0f1dc = L.marker(
+                [10.7708, 106.694],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_06cd709e8d1dd8ee8f93feaa792336da = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_660f7273582f9bfd77246bcf74843502 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4aa1c52c6d7f3dbfd01990db031426af = $(`<div id="html_4aa1c52c6d7f3dbfd01990db031426af" style="width: 100.0%; height: 100.0%;">🛵 Lê Thị Út<br>⭐4.6</div>`)[0];
+                popup_660f7273582f9bfd77246bcf74843502.setContent(html_4aa1c52c6d7f3dbfd01990db031426af);
+            
+        
+
+        marker_2bc7c8d782d169006040d27148e0f1dc.bindPopup(popup_660f7273582f9bfd77246bcf74843502)
+        ;
+
+        
+    
+    
+                marker_2bc7c8d782d169006040d27148e0f1dc.setIcon(icon_06cd709e8d1dd8ee8f93feaa792336da);
+            
+    
+            var marker_b6f2b9c51d77ecabdc98913a249a8da5 = L.marker(
+                [10.7888, 106.693],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_544d4013c317b580bf7c256f9d3262dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ec0cef02942e0d79fe0d4b222a5baeba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c2db6475e86a04cd3a4868913a9fa13 = $(`<div id="html_0c2db6475e86a04cd3a4868913a9fa13" style="width: 100.0%; height: 100.0%;">🛵 Trần Văn Vinh<br>⭐3.7</div>`)[0];
+                popup_ec0cef02942e0d79fe0d4b222a5baeba.setContent(html_0c2db6475e86a04cd3a4868913a9fa13);
+            
+        
+
+        marker_b6f2b9c51d77ecabdc98913a249a8da5.bindPopup(popup_ec0cef02942e0d79fe0d4b222a5baeba)
+        ;
+
+        
+    
+    
+                marker_b6f2b9c51d77ecabdc98913a249a8da5.setIcon(icon_544d4013c317b580bf7c256f9d3262dc);
+            
+    
+            var marker_3279e36d5e3490684f87a4f18cef48ec = L.marker(
+                [10.7662, 106.709],
+                {
+}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+            var icon_7225d60d8ae636b1ac9b4553c89e05d2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "motorcycle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_35e8d8d3134b6947e233dd9ef9a85c3a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b18153fbdc96cccffbad63c4a5cdef5f = $(`<div id="html_b18153fbdc96cccffbad63c4a5cdef5f" style="width: 100.0%; height: 100.0%;">🛵 Phạm Thị Yến<br>⭐4.8</div>`)[0];
+                popup_35e8d8d3134b6947e233dd9ef9a85c3a.setContent(html_b18153fbdc96cccffbad63c4a5cdef5f);
+            
+        
+
+        marker_3279e36d5e3490684f87a4f18cef48ec.bindPopup(popup_35e8d8d3134b6947e233dd9ef9a85c3a)
+        ;
+
+        
+    
+    
+                marker_3279e36d5e3490684f87a4f18cef48ec.setIcon(icon_7225d60d8ae636b1ac9b4553c89e05d2);
+            
+    
+            var circle_marker_31714d243caf7ad575b477c03e1feb9b = L.circleMarker(
+                [11.0, 0.0],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_31571f91de837f02aba63fed84ae8c13 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_96d4dd982a10f8decca9a769ebc9f52d = $(`<div id="html_96d4dd982a10f8decca9a769ebc9f52d" style="width: 100.0%; height: 100.0%;">7<br>1</div>`)[0];
+                popup_31571f91de837f02aba63fed84ae8c13.setContent(html_96d4dd982a10f8decca9a769ebc9f52d);
+            
+        
+
+        circle_marker_31714d243caf7ad575b477c03e1feb9b.bindPopup(popup_31571f91de837f02aba63fed84ae8c13)
+        ;
+
+        
+    
+    
+            var circle_marker_9f6009984dc5edbf78d4fcf2f4adcb49 = L.circleMarker(
+                [10.7769, 106.701],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.04, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_3507d013da1f04d1969f82f17fbdb9aa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ec631e9a154ec5742d85122c9321b68 = $(`<div id="html_4ec631e9a154ec5742d85122c9321b68" style="width: 100.0%; height: 100.0%;">ORD001<br>123 Lê Lợi, Phường Bến Nghé, Quận 1, TP.</div>`)[0];
+                popup_3507d013da1f04d1969f82f17fbdb9aa.setContent(html_4ec631e9a154ec5742d85122c9321b68);
+            
+        
+
+        circle_marker_9f6009984dc5edbf78d4fcf2f4adcb49.bindPopup(popup_3507d013da1f04d1969f82f17fbdb9aa)
+        ;
+
+        
+    
+    
+            var circle_marker_6b6fe0cecf9879eff837b1b3f9376cf6 = L.circleMarker(
+                [10.7821, 106.695],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.5, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_2e3d078d630cd0ad47d8719c94201773 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f1c660be91f4fbe12b54e388dcc97620 = $(`<div id="html_f1c660be91f4fbe12b54e388dcc97620" style="width: 100.0%; height: 100.0%;">ORD002<br>456 Nguyễn Huệ, Phường Bến Nghé, Quận 1,</div>`)[0];
+                popup_2e3d078d630cd0ad47d8719c94201773.setContent(html_f1c660be91f4fbe12b54e388dcc97620);
+            
+        
+
+        circle_marker_6b6fe0cecf9879eff837b1b3f9376cf6.bindPopup(popup_2e3d078d630cd0ad47d8719c94201773)
+        ;
+
+        
+    
+    
+            var circle_marker_95bb5b25042f1295378574401cb5917a = L.circleMarker(
+                [10.7713, 106.703],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.6, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_34b88985ece829639ff4d9aea1500bce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_808ef8b3f8ccbc2fa38f64842ca037e7 = $(`<div id="html_808ef8b3f8ccbc2fa38f64842ca037e7" style="width: 100.0%; height: 100.0%;">ORD003<br>789 Hàm Nghi, Phường Bến Nghé, Quận 1, T</div>`)[0];
+                popup_34b88985ece829639ff4d9aea1500bce.setContent(html_808ef8b3f8ccbc2fa38f64842ca037e7);
+            
+        
+
+        circle_marker_95bb5b25042f1295378574401cb5917a.bindPopup(popup_34b88985ece829639ff4d9aea1500bce)
+        ;
+
+        
+    
+    
+            var circle_marker_5203d6b53de2a0cc6bf25437aee78b9c = L.circleMarker(
+                [10.7865, 106.699],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.74, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_51cb6457d52fda9d0912b44f7ceea2ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f5e9d96da8f7e230fd6452ea3a2bbbb3 = $(`<div id="html_f5e9d96da8f7e230fd6452ea3a2bbbb3" style="width: 100.0%; height: 100.0%;">ORD004<br>321 Pasteur, Phường Bến Nghé, Quận 1, TP</div>`)[0];
+                popup_51cb6457d52fda9d0912b44f7ceea2ee.setContent(html_f5e9d96da8f7e230fd6452ea3a2bbbb3);
+            
+        
+
+        circle_marker_5203d6b53de2a0cc6bf25437aee78b9c.bindPopup(popup_51cb6457d52fda9d0912b44f7ceea2ee)
+        ;
+
+        
+    
+    
+            var circle_marker_74432f954307ef8801a3af6b7ad968e1 = L.circleMarker(
+                [10.7745, 106.702],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.5, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_c1f3e1860fb58b089dd21988dec25514 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc761973ba46def876f7294f61bce618 = $(`<div id="html_cc761973ba46def876f7294f61bce618" style="width: 100.0%; height: 100.0%;">ORD005<br>890 Đồng Khởi, Phường Bến Nghé, Quận 1, </div>`)[0];
+                popup_c1f3e1860fb58b089dd21988dec25514.setContent(html_cc761973ba46def876f7294f61bce618);
+            
+        
+
+        circle_marker_74432f954307ef8801a3af6b7ad968e1.bindPopup(popup_c1f3e1860fb58b089dd21988dec25514)
+        ;
+
+        
+    
+    
+            var circle_marker_5eb67ce2ab147f87d00a2c4ced485342 = L.circleMarker(
+                [10.7798, 106.698],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.359999999999999, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_0bc553e41dec9d7c2da177ce9391f4d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0e8b7596e43980d1cc926f8c506542cd = $(`<div id="html_0e8b7596e43980d1cc926f8c506542cd" style="width: 100.0%; height: 100.0%;">ORD006<br>567 Mạc Thị Bưởi, Phường Bến Nghé, Quận </div>`)[0];
+                popup_0bc553e41dec9d7c2da177ce9391f4d7.setContent(html_0e8b7596e43980d1cc926f8c506542cd);
+            
+        
+
+        circle_marker_5eb67ce2ab147f87d00a2c4ced485342.bindPopup(popup_0bc553e41dec9d7c2da177ce9391f4d7)
+        ;
+
+        
+    
+    
+            var circle_marker_01f9d9f844b17320ba411552ce6e6240 = L.circleMarker(
+                [10.77, 106.705],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.7, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_97ac8af859e77960bfd7c11c73739b82 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e02c6432b4f0afd9ee99b26ebda5f433 = $(`<div id="html_e02c6432b4f0afd9ee99b26ebda5f433" style="width: 100.0%; height: 100.0%;">ORD007<br>111 Calmette, Phường Nguyễn Thái Bình, Q</div>`)[0];
+                popup_97ac8af859e77960bfd7c11c73739b82.setContent(html_e02c6432b4f0afd9ee99b26ebda5f433);
+            
+        
+
+        circle_marker_01f9d9f844b17320ba411552ce6e6240.bindPopup(popup_97ac8af859e77960bfd7c11c73739b82)
+        ;
+
+        
+    
+    
+            var circle_marker_1878ecba1469df1ac474d2004f1c36af = L.circleMarker(
+                [10.7685, 106.692],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.0, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_cb16915a11725aff55c039583c32e594 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_75dac1d6e244c743a48387c8751902f7 = $(`<div id="html_75dac1d6e244c743a48387c8751902f7" style="width: 100.0%; height: 100.0%;">ORD008<br>222 Trần Hưng Đạo, Phường Cầu Ông Lãnh, </div>`)[0];
+                popup_cb16915a11725aff55c039583c32e594.setContent(html_75dac1d6e244c743a48387c8751902f7);
+            
+        
+
+        circle_marker_1878ecba1469df1ac474d2004f1c36af.bindPopup(popup_cb16915a11725aff55c039583c32e594)
+        ;
+
+        
+    
+    
+            var circle_marker_b6f039bd96ec11d3ca31783e21fa0078 = L.circleMarker(
+                [10.773, 106.696],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.04, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_a7fc94baf3cc2256a06142e14b527821 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_55a9c11495da28080b8b0f77d00e6e0b = $(`<div id="html_55a9c11495da28080b8b0f77d00e6e0b" style="width: 100.0%; height: 100.0%;">ORD009<br>333 Trương Định, Phường Võ Thị Sáu, Quận</div>`)[0];
+                popup_a7fc94baf3cc2256a06142e14b527821.setContent(html_55a9c11495da28080b8b0f77d00e6e0b);
+            
+        
+
+        circle_marker_b6f039bd96ec11d3ca31783e21fa0078.bindPopup(popup_a7fc94baf3cc2256a06142e14b527821)
+        ;
+
+        
+    
+    
+            var circle_marker_d63721506441822633890aa933e6ebe7 = L.circleMarker(
+                [10.7805, 106.69],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.9, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_906bb8d7ff8450324bc49170e62d9468 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fae66cecf9c2bf3bd4e7389a9f739416 = $(`<div id="html_fae66cecf9c2bf3bd4e7389a9f739416" style="width: 100.0%; height: 100.0%;">ORD010<br>678 Cống Quỳnh, Phường Nguyễn Cư Trinh, </div>`)[0];
+                popup_906bb8d7ff8450324bc49170e62d9468.setContent(html_fae66cecf9c2bf3bd4e7389a9f739416);
+            
+        
+
+        circle_marker_d63721506441822633890aa933e6ebe7.bindPopup(popup_906bb8d7ff8450324bc49170e62d9468)
+        ;
+
+        
+    
+    
+            var circle_marker_ab43cc4f47c432638d3cfdbc72df42be = L.circleMarker(
+                [10.775, 106.708],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4399999999999995, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_f0c52da9558dd7063ee5cfa2b7f2ee88 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_08a9132af12a8cbf792d59588a072f94 = $(`<div id="html_08a9132af12a8cbf792d59588a072f94" style="width: 100.0%; height: 100.0%;">ORD011<br>987 Tôn Đức Thắng, Phường Bến Nghé, Quận</div>`)[0];
+                popup_f0c52da9558dd7063ee5cfa2b7f2ee88.setContent(html_08a9132af12a8cbf792d59588a072f94);
+            
+        
+
+        circle_marker_ab43cc4f47c432638d3cfdbc72df42be.bindPopup(popup_f0c52da9558dd7063ee5cfa2b7f2ee88)
+        ;
+
+        
+    
+    
+            var circle_marker_c4d4b6b6366b3a0c8c4f830d0ab8bcff = L.circleMarker(
+                [10.768, 106.698],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.4, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_394918fa84fd7570f5e771a606ec2913 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9761bb7c7beceef52378a0b545d9de0e = $(`<div id="html_9761bb7c7beceef52378a0b545d9de0e" style="width: 100.0%; height: 100.0%;">ORD012<br>222 Nguyễn Thái Học, Phường Cầu Ông Lãnh</div>`)[0];
+                popup_394918fa84fd7570f5e771a606ec2913.setContent(html_9761bb7c7beceef52378a0b545d9de0e);
+            
+        
+
+        circle_marker_c4d4b6b6366b3a0c8c4f830d0ab8bcff.bindPopup(popup_394918fa84fd7570f5e771a606ec2913)
+        ;
+
+        
+    
+    
+            var circle_marker_7b1d1405c656611338ec5d7425601648 = L.circleMarker(
+                [10.7775, 106.702],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.1, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_f8f8a2f239b7999336405ba7a93d53a5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b41bec5d88726886c65bafe067e6f4a = $(`<div id="html_3b41bec5d88726886c65bafe067e6f4a" style="width: 100.0%; height: 100.0%;">ORD013<br>789 Nguyễn Đình Chiểu, Phường Đa Kao, Qu</div>`)[0];
+                popup_f8f8a2f239b7999336405ba7a93d53a5.setContent(html_3b41bec5d88726886c65bafe067e6f4a);
+            
+        
+
+        circle_marker_7b1d1405c656611338ec5d7425601648.bindPopup(popup_f8f8a2f239b7999336405ba7a93d53a5)
+        ;
+
+        
+    
+    
+            var circle_marker_35f9fbf5f30944f653af3c11ab65622a = L.circleMarker(
+                [10.781, 106.693],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.96, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_3b381caae978a8ae079b361fa7361b9c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2091d85d7657a67eab0d1bda81f48efd = $(`<div id="html_2091d85d7657a67eab0d1bda81f48efd" style="width: 100.0%; height: 100.0%;">ORD014<br>456 Ngô Thời Nhiệm, Phường 7, Quận 1, TP</div>`)[0];
+                popup_3b381caae978a8ae079b361fa7361b9c.setContent(html_2091d85d7657a67eab0d1bda81f48efd);
+            
+        
+
+        circle_marker_35f9fbf5f30944f653af3c11ab65622a.bindPopup(popup_3b381caae978a8ae079b361fa7361b9c)
+        ;
+
+        
+    
+    
+            var circle_marker_7622a3bcf6e25890c904670479665a56 = L.circleMarker(
+                [10.787, 106.697],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.8, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_0cb7ec076b51121d2d3de10eef6e79e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_46c69a3f5888379a1ffe2ced4bafda95 = $(`<div id="html_46c69a3f5888379a1ffe2ced4bafda95" style="width: 100.0%; height: 100.0%;">ORD015<br>333 Lý Tự Trọng, Phường Bến Thành, Quận </div>`)[0];
+                popup_0cb7ec076b51121d2d3de10eef6e79e5.setContent(html_46c69a3f5888379a1ffe2ced4bafda95);
+            
+        
+
+        circle_marker_7622a3bcf6e25890c904670479665a56.bindPopup(popup_0cb7ec076b51121d2d3de10eef6e79e5)
+        ;
+
+        
+    
+    
+            var circle_marker_7ff95dd20583c3067a29fcd8f4312251 = L.circleMarker(
+                [10.7718, 106.7],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.76, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_95d22d882ec4038a293c40f5c705c494 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0a6c1224b798db4e3248af4693e87752 = $(`<div id="html_0a6c1224b798db4e3248af4693e87752" style="width: 100.0%; height: 100.0%;">ORD016<br>555 Phạm Ngũ Lão, Phường Phạm Ngũ Lão, Q</div>`)[0];
+                popup_95d22d882ec4038a293c40f5c705c494.setContent(html_0a6c1224b798db4e3248af4693e87752);
+            
+        
+
+        circle_marker_7ff95dd20583c3067a29fcd8f4312251.bindPopup(popup_95d22d882ec4038a293c40f5c705c494)
+        ;
+
+        
+    
+    
+            var circle_marker_1b4434197b2eecb3d5c3c530870abd3a = L.circleMarker(
+                [10.7695, 106.704],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.3, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_a96613582488d3143b58f2fce40e4baa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_853a355dd34f31812a478586602cdf64 = $(`<div id="html_853a355dd34f31812a478586602cdf64" style="width: 100.0%; height: 100.0%;">ORD017<br>123 Võ Văn Kiệt, Phường Cầu Kho, Quận 1,</div>`)[0];
+                popup_a96613582488d3143b58f2fce40e4baa.setContent(html_853a355dd34f31812a478586602cdf64);
+            
+        
+
+        circle_marker_1b4434197b2eecb3d5c3c530870abd3a.bindPopup(popup_a96613582488d3143b58f2fce40e4baa)
+        ;
+
+        
+    
+    
+            var circle_marker_3fc4e00b533d4fe24ff6f528fd592be0 = L.circleMarker(
+                [10.7835, 106.696],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.84, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_ecf2092a240e34fc7296e68dc1be7d80 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c9fae16a106009d1c862efe72895ca3 = $(`<div id="html_2c9fae16a106009d1c862efe72895ca3" style="width: 100.0%; height: 100.0%;">ORD018<br>456 Lê Thị Hồng Gấm, Phường Nguyễn Thái </div>`)[0];
+                popup_ecf2092a240e34fc7296e68dc1be7d80.setContent(html_2c9fae16a106009d1c862efe72895ca3);
+            
+        
+
+        circle_marker_3fc4e00b533d4fe24ff6f528fd592be0.bindPopup(popup_ecf2092a240e34fc7296e68dc1be7d80)
+        ;
+
+        
+    
+    
+            var circle_marker_6c8ca3764ef8b1a61e8907ea74f64706 = L.circleMarker(
+                [10.7725, 106.706],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_dd70cc88ee8aaa38a6779fbc1aaf231c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b97252dd5b7c614b111697f218af1440 = $(`<div id="html_b97252dd5b7c614b111697f218af1440" style="width: 100.0%; height: 100.0%;">ORD019<br>111 Thủ Khoa Huân, Phường Bến Thành, Quậ</div>`)[0];
+                popup_dd70cc88ee8aaa38a6779fbc1aaf231c.setContent(html_b97252dd5b7c614b111697f218af1440);
+            
+        
+
+        circle_marker_6c8ca3764ef8b1a61e8907ea74f64706.bindPopup(popup_dd70cc88ee8aaa38a6779fbc1aaf231c)
+        ;
+
+        
+    
+    
+            var circle_marker_ba41bb1f507997a90559a46c77caf26d = L.circleMarker(
+                [10.785, 106.699],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.56, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_558f291474f7feaa503c5f0b0f23306a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_693704b6111c4da92137be394d35b47c = $(`<div id="html_693704b6111c4da92137be394d35b47c" style="width: 100.0%; height: 100.0%;">ORD020<br>789 Võ Thị Sáu, Phường Tân Định, Quận 1,</div>`)[0];
+                popup_558f291474f7feaa503c5f0b0f23306a.setContent(html_693704b6111c4da92137be394d35b47c);
+            
+        
+
+        circle_marker_ba41bb1f507997a90559a46c77caf26d.bindPopup(popup_558f291474f7feaa503c5f0b0f23306a)
+        ;
+
+        
+    
+    
+            var circle_marker_b82ad128075dcf2360e6ca9f90f109fe = L.circleMarker(
+                [10.7742, 106.701],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.64, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_501871c42d5af797403c202c81f41501 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0e8a122825f69bf13da4e5d9881ef29 = $(`<div id="html_a0e8a122825f69bf13da4e5d9881ef29" style="width: 100.0%; height: 100.0%;">ORD021<br>555 Lê Lai, Phường Bến Thành, Quận 1, TP</div>`)[0];
+                popup_501871c42d5af797403c202c81f41501.setContent(html_a0e8a122825f69bf13da4e5d9881ef29);
+            
+        
+
+        circle_marker_b82ad128075dcf2360e6ca9f90f109fe.bindPopup(popup_501871c42d5af797403c202c81f41501)
+        ;
+
+        
+    
+    
+            var circle_marker_845a978c72e8b796955b4c9b70e35519 = L.circleMarker(
+                [10.779, 106.691],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.8, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_e072cd5f66d8fcf8f195c0a761e9e34d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b444b8984f9f2cea9dca02a3b451a28c = $(`<div id="html_b444b8984f9f2cea9dca02a3b451a28c" style="width: 100.0%; height: 100.0%;">ORD022<br>444 Nguyễn Văn Cừ, Phường 1, Quận 1, TP.</div>`)[0];
+                popup_e072cd5f66d8fcf8f195c0a761e9e34d.setContent(html_b444b8984f9f2cea9dca02a3b451a28c);
+            
+        
+
+        circle_marker_845a978c72e8b796955b4c9b70e35519.bindPopup(popup_e072cd5f66d8fcf8f195c0a761e9e34d)
+        ;
+
+        
+    
+    
+            var circle_marker_ec145e94e39ac9f091fe4a84d9ed258c = L.circleMarker(
+                [10.776, 106.703],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_1ba2fd7927eba8069ca15872ed796ab7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6a8dcc899a957105060d4e36b9f3831 = $(`<div id="html_f6a8dcc899a957105060d4e36b9f3831" style="width: 100.0%; height: 100.0%;">ORD023<br>222 Nguyễn Siêu, Phường Bến Nghé, Quận 1</div>`)[0];
+                popup_1ba2fd7927eba8069ca15872ed796ab7.setContent(html_f6a8dcc899a957105060d4e36b9f3831);
+            
+        
+
+        circle_marker_ec145e94e39ac9f091fe4a84d9ed258c.bindPopup(popup_1ba2fd7927eba8069ca15872ed796ab7)
+        ;
+
+        
+    
+    
+            var circle_marker_43bd1ea2c3b55d4a4854fdd95efe0b4d = L.circleMarker(
+                [10.788, 106.697],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.6, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_1e69e7fdb8d496c41f9d484d8e80b67d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b54e879c69ebf2d9889587d48469766b = $(`<div id="html_b54e879c69ebf2d9889587d48469766b" style="width: 100.0%; height: 100.0%;">ORD024<br>333 Trần Quang Khải, Phường Tân Định, Qu</div>`)[0];
+                popup_1e69e7fdb8d496c41f9d484d8e80b67d.setContent(html_b54e879c69ebf2d9889587d48469766b);
+            
+        
+
+        circle_marker_43bd1ea2c3b55d4a4854fdd95efe0b4d.bindPopup(popup_1e69e7fdb8d496c41f9d484d8e80b67d)
+        ;
+
+        
+    
+    
+            var circle_marker_9f9100b2a99ae10a1f4c759a00559546 = L.circleMarker(
+                [10.7705, 106.707],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.84, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_2d16afd262cc154e0d855611555e35bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7268d1563995e773cc9a77f473347804 = $(`<div id="html_7268d1563995e773cc9a77f473347804" style="width: 100.0%; height: 100.0%;">ORD025<br>777 Mê Linh, Phường Bến Nghé, Quận 1, TP</div>`)[0];
+                popup_2d16afd262cc154e0d855611555e35bb.setContent(html_7268d1563995e773cc9a77f473347804);
+            
+        
+
+        circle_marker_9f9100b2a99ae10a1f4c759a00559546.bindPopup(popup_2d16afd262cc154e0d855611555e35bb)
+        ;
+
+        
+    
+    
+            var circle_marker_4e98131b7c86b6ee4b48c9dc487a3f0e = L.circleMarker(
+                [10.784, 106.692],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.5, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_7678d5a4100f9ee448c831557176f108 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_253e5107b3efa0b05549f6a295d915db = $(`<div id="html_253e5107b3efa0b05549f6a295d915db" style="width: 100.0%; height: 100.0%;">ORD026<br>888 Đinh Công Tráng, Phường Tân Định, Qu</div>`)[0];
+                popup_7678d5a4100f9ee448c831557176f108.setContent(html_253e5107b3efa0b05549f6a295d915db);
+            
+        
+
+        circle_marker_4e98131b7c86b6ee4b48c9dc487a3f0e.bindPopup(popup_7678d5a4100f9ee448c831557176f108)
+        ;
+
+        
+    
+    
+            var circle_marker_6896ae2b4cb77f4ca302d887891ee270 = L.circleMarker(
+                [10.7815, 106.701],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.64, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_9848fb966e2f5179633cdfca7a578482 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3e00c5ef5e08453a24574f3ecbc2a1b = $(`<div id="html_e3e00c5ef5e08453a24574f3ecbc2a1b" style="width: 100.0%; height: 100.0%;">ORD027<br>123 Phan Chu Trinh, Phường Bến Thành, Qu</div>`)[0];
+                popup_9848fb966e2f5179633cdfca7a578482.setContent(html_e3e00c5ef5e08453a24574f3ecbc2a1b);
+            
+        
+
+        circle_marker_6896ae2b4cb77f4ca302d887891ee270.bindPopup(popup_9848fb966e2f5179633cdfca7a578482)
+        ;
+
+        
+    
+    
+            var circle_marker_5526f117f608e2ae35e0bad83b0155ec = L.circleMarker(
+                [10.7675, 106.693],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.2, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_4da82b95d7c90855f64ebc5d3b282e7b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_07268c376bbc54a558b375689127a865 = $(`<div id="html_07268c376bbc54a558b375689127a865" style="width: 100.0%; height: 100.0%;">ORD028<br>999 Nguyễn Cảnh Chân, Phường Cầu Kho, Qu</div>`)[0];
+                popup_4da82b95d7c90855f64ebc5d3b282e7b.setContent(html_07268c376bbc54a558b375689127a865);
+            
+        
+
+        circle_marker_5526f117f608e2ae35e0bad83b0155ec.bindPopup(popup_4da82b95d7c90855f64ebc5d3b282e7b)
+        ;
+
+        
+    
+    
+            var circle_marker_05cf9bfb921e02383c4bc1b43c96c99b = L.circleMarker(
+                [10.7758, 106.709],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.8, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_c862429200b5e13f593fb6cc2a7eda1f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cf9b31b415bf7ae0d8287e5e26f6a759 = $(`<div id="html_cf9b31b415bf7ae0d8287e5e26f6a759" style="width: 100.0%; height: 100.0%;">ORD029<br>888 Hồ Tùng Mậu, Phường Bến Nghé, Quận 1</div>`)[0];
+                popup_c862429200b5e13f593fb6cc2a7eda1f.setContent(html_cf9b31b415bf7ae0d8287e5e26f6a759);
+            
+        
+
+        circle_marker_05cf9bfb921e02383c4bc1b43c96c99b.bindPopup(popup_c862429200b5e13f593fb6cc2a7eda1f)
+        ;
+
+        
+    
+    
+            var circle_marker_c68124b29d5f104f43015429d96e3f35 = L.circleMarker(
+                [10.7782, 106.693],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.6, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_43553b645578ef3d8adcb9924a58a428 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16ef59e78d73ffa7f40dff8d6dc83563 = $(`<div id="html_16ef59e78d73ffa7f40dff8d6dc83563" style="width: 100.0%; height: 100.0%;">ORD030<br>111 Vĩnh Viễn, Phường 2, Quận 1, TP.HCM</div>`)[0];
+                popup_43553b645578ef3d8adcb9924a58a428.setContent(html_16ef59e78d73ffa7f40dff8d6dc83563);
+            
+        
+
+        circle_marker_c68124b29d5f104f43015429d96e3f35.bindPopup(popup_43553b645578ef3d8adcb9924a58a428)
+        ;
+
+        
+    
+    
+            var circle_marker_11ff7c9dab2179e5a5f510fca462d8d2 = L.circleMarker(
+                [10.7698, 106.696],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_f83e1a8bc4270c33bfb81f91708b0bec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac012f178b53f4ecf0884f718e546d0e = $(`<div id="html_ac012f178b53f4ecf0884f718e546d0e" style="width: 100.0%; height: 100.0%;">ORD031<br>222 Lương Hữu Khánh, Phường Phạm Ngũ Lão</div>`)[0];
+                popup_f83e1a8bc4270c33bfb81f91708b0bec.setContent(html_ac012f178b53f4ecf0884f718e546d0e);
+            
+        
+
+        circle_marker_11ff7c9dab2179e5a5f510fca462d8d2.bindPopup(popup_f83e1a8bc4270c33bfb81f91708b0bec)
+        ;
+
+        
+    
+    
+            var circle_marker_9dcbc43af2ee016484a6a9571454f3fc = L.circleMarker(
+                [10.7735, 106.705],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.44, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_808a44aa5225651c3bb14fc805db0465 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2474e87e07f70d56e3607e044a9f62d4 = $(`<div id="html_2474e87e07f70d56e3607e044a9f62d4" style="width: 100.0%; height: 100.0%;">ORD032<br>444 Cách Mạng Tháng Tám, Phường Bến Thàn</div>`)[0];
+                popup_808a44aa5225651c3bb14fc805db0465.setContent(html_2474e87e07f70d56e3607e044a9f62d4);
+            
+        
+
+        circle_marker_9dcbc43af2ee016484a6a9571454f3fc.bindPopup(popup_808a44aa5225651c3bb14fc805db0465)
+        ;
+
+        
+    
+    
+            var circle_marker_4802c98f50663a18db36a8c16760fed6 = L.circleMarker(
+                [10.78, 106.694],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.16, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_a5e2a38d467d0c365250616b713d8148 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6335ef4878d28cb2288171c4ccc3fab = $(`<div id="html_f6335ef4878d28cb2288171c4ccc3fab" style="width: 100.0%; height: 100.0%;">ORD033<br>555 Võ Văn Tần, Phường 6, Quận 1, TP.HCM</div>`)[0];
+                popup_a5e2a38d467d0c365250616b713d8148.setContent(html_f6335ef4878d28cb2288171c4ccc3fab);
+            
+        
+
+        circle_marker_4802c98f50663a18db36a8c16760fed6.bindPopup(popup_a5e2a38d467d0c365250616b713d8148)
+        ;
+
+        
+    
+    
+            var circle_marker_e978e89450ef873335d0008d137c858f = L.circleMarker(
+                [10.777, 106.691],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.9, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_fcefae66af2a7bde15b0929b91aa1a45 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cfccb6bce7ca0855c95dd69558947f4b = $(`<div id="html_cfccb6bce7ca0855c95dd69558947f4b" style="width: 100.0%; height: 100.0%;">ORD034<br>666 Nguyễn Trung Trực, Phường Bến Thành,</div>`)[0];
+                popup_fcefae66af2a7bde15b0929b91aa1a45.setContent(html_cfccb6bce7ca0855c95dd69558947f4b);
+            
+        
+
+        circle_marker_e978e89450ef873335d0008d137c858f.bindPopup(popup_fcefae66af2a7bde15b0929b91aa1a45)
+        ;
+
+        
+    
+    
+            var circle_marker_978b3ae93abe280b0804c4f52dcc0ea4 = L.circleMarker(
+                [10.7665, 106.7],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.7, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_d39539b240a13807dfae04d7149ad2c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4572a29137b01606f8abe76bf47235d = $(`<div id="html_b4572a29137b01606f8abe76bf47235d" style="width: 100.0%; height: 100.0%;">ORD035<br>888 Trần Hưng Đạo, Phường Cầu Kho, Quận </div>`)[0];
+                popup_d39539b240a13807dfae04d7149ad2c2.setContent(html_b4572a29137b01606f8abe76bf47235d);
+            
+        
+
+        circle_marker_978b3ae93abe280b0804c4f52dcc0ea4.bindPopup(popup_d39539b240a13807dfae04d7149ad2c2)
+        ;
+
+        
+    
+    
+            var circle_marker_018cbf67627ca81bce8b14db7d7c32b0 = L.circleMarker(
+                [10.7855, 106.693],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.7, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_d38764d8dcdb7b783e55a728d3d6aafd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_70792d5cb3fb34424336f869f04c44cf = $(`<div id="html_70792d5cb3fb34424336f869f04c44cf" style="width: 100.0%; height: 100.0%;">ORD036<br>999 Nguyễn Văn Giai, Phường Đa Kao, Quận</div>`)[0];
+                popup_d38764d8dcdb7b783e55a728d3d6aafd.setContent(html_70792d5cb3fb34424336f869f04c44cf);
+            
+        
+
+        circle_marker_018cbf67627ca81bce8b14db7d7c32b0.bindPopup(popup_d38764d8dcdb7b783e55a728d3d6aafd)
+        ;
+
+        
+    
+    
+            var circle_marker_52290fb14701549e66e825e6f1fb4eb6 = L.circleMarker(
+                [10.7702, 106.703],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.4, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_9c920320cb65c2f716633ee17adc7bca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_91a3aa55ac7e0c9caca26790ff24aeb8 = $(`<div id="html_91a3aa55ac7e0c9caca26790ff24aeb8" style="width: 100.0%; height: 100.0%;">ORD037<br>111 Nguyễn Văn Thủ, Phường Đa Kao, Quận </div>`)[0];
+                popup_9c920320cb65c2f716633ee17adc7bca.setContent(html_91a3aa55ac7e0c9caca26790ff24aeb8);
+            
+        
+
+        circle_marker_52290fb14701549e66e825e6f1fb4eb6.bindPopup(popup_9c920320cb65c2f716633ee17adc7bca)
+        ;
+
+        
+    
+    
+            var circle_marker_2e7d2d838ba72bc9e21885660fb328d0 = L.circleMarker(
+                [10.7748, 106.698],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.2, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_92965dd4d937d75a45e68cd80a48d0e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_760c440ffb4f16610f5d76cd6abfdac3 = $(`<div id="html_760c440ffb4f16610f5d76cd6abfdac3" style="width: 100.0%; height: 100.0%;">ORD038<br>222 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, </div>`)[0];
+                popup_92965dd4d937d75a45e68cd80a48d0e5.setContent(html_760c440ffb4f16610f5d76cd6abfdac3);
+            
+        
+
+        circle_marker_2e7d2d838ba72bc9e21885660fb328d0.bindPopup(popup_92965dd4d937d75a45e68cd80a48d0e5)
+        ;
+
+        
+    
+    
+            var circle_marker_cbf3bb31a23295e097114ada71478b68 = L.circleMarker(
+                [10.7795, 106.705],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.36, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_15a0f3578fc33a4b82870c3915c71ad3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d51ba3dfce4e11089f1fde5784682850 = $(`<div id="html_d51ba3dfce4e11089f1fde5784682850" style="width: 100.0%; height: 100.0%;">ORD039<br>333 Hoàng Sa, Phường Đa Kao, Quận 1, TP.</div>`)[0];
+                popup_15a0f3578fc33a4b82870c3915c71ad3.setContent(html_d51ba3dfce4e11089f1fde5784682850);
+            
+        
+
+        circle_marker_cbf3bb31a23295e097114ada71478b68.bindPopup(popup_15a0f3578fc33a4b82870c3915c71ad3)
+        ;
+
+        
+    
+    
+            var circle_marker_ea0bede4bb2dcc4c411d8bcc3b28a0c9 = L.circleMarker(
+                [10.7688, 106.694],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.2, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_c60bc591e1fce186edf57345d6dbcad9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c0e21e1bef24f03a9eb5e20ca1e5336e = $(`<div id="html_c0e21e1bef24f03a9eb5e20ca1e5336e" style="width: 100.0%; height: 100.0%;">ORD040<br>444 Cô Bắc, Phường Cầu Ông Lãnh, Quận 1,</div>`)[0];
+                popup_c60bc591e1fce186edf57345d6dbcad9.setContent(html_c0e21e1bef24f03a9eb5e20ca1e5336e);
+            
+        
+
+        circle_marker_ea0bede4bb2dcc4c411d8bcc3b28a0c9.bindPopup(popup_c60bc591e1fce186edf57345d6dbcad9)
+        ;
+
+        
+    
+    
+            var circle_marker_e6c036e8f37b9461425febce948f7773 = L.circleMarker(
+                [10.7828, 106.701],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.96, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_929d528d3b45ea54fc1591bec5fee157 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f0498b9220595b38fa93428c7829f42 = $(`<div id="html_6f0498b9220595b38fa93428c7829f42" style="width: 100.0%; height: 100.0%;">ORD041<br>555 Nguyễn Du, Phường Bến Nghé, Quận 1, </div>`)[0];
+                popup_929d528d3b45ea54fc1591bec5fee157.setContent(html_6f0498b9220595b38fa93428c7829f42);
+            
+        
+
+        circle_marker_e6c036e8f37b9461425febce948f7773.bindPopup(popup_929d528d3b45ea54fc1591bec5fee157)
+        ;
+
+        
+    
+    
+            var circle_marker_4fba40320ee165091acf259766c175f2 = L.circleMarker(
+                [10.771, 106.709],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.9, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_38d55fd7e8441b04a0c0892b88a13c7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f61f94688061f6adb28ce007cbbacdeb = $(`<div id="html_f61f94688061f6adb28ce007cbbacdeb" style="width: 100.0%; height: 100.0%;">ORD042<br>666 Trương Hán Siêu, Phường Bến Nghé, Qu</div>`)[0];
+                popup_38d55fd7e8441b04a0c0892b88a13c7f.setContent(html_f61f94688061f6adb28ce007cbbacdeb);
+            
+        
+
+        circle_marker_4fba40320ee165091acf259766c175f2.bindPopup(popup_38d55fd7e8441b04a0c0892b88a13c7f)
+        ;
+
+        
+    
+    
+            var circle_marker_fe6ab7f9d98b4a0967227c93b0ca2f63 = L.circleMarker(
+                [10.786, 106.695],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_022f4afca80d7e4211da6e069b2e9b78 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a880784286883fb2565f51a687275d58 = $(`<div id="html_a880784286883fb2565f51a687275d58" style="width: 100.0%; height: 100.0%;">ORD043<br>777 Nguyễn Thị Nghĩa, Phường Bến Thành, </div>`)[0];
+                popup_022f4afca80d7e4211da6e069b2e9b78.setContent(html_a880784286883fb2565f51a687275d58);
+            
+        
+
+        circle_marker_fe6ab7f9d98b4a0967227c93b0ca2f63.bindPopup(popup_022f4afca80d7e4211da6e069b2e9b78)
+        ;
+
+        
+    
+    
+            var circle_marker_fb3ef93d8584ebce7b60795fb5c1890f = L.circleMarker(
+                [10.7755, 106.692],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.7, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_2e12f6f37f2b666e4c8b0ec0874e0888 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30a16fcc2a77e83b9832c703e5d3646e = $(`<div id="html_30a16fcc2a77e83b9832c703e5d3646e" style="width: 100.0%; height: 100.0%;">ORD044<br>888 Sư Vạn Hạnh, Phường 12, Quận 1, TP.H</div>`)[0];
+                popup_2e12f6f37f2b666e4c8b0ec0874e0888.setContent(html_30a16fcc2a77e83b9832c703e5d3646e);
+            
+        
+
+        circle_marker_fb3ef93d8584ebce7b60795fb5c1890f.bindPopup(popup_2e12f6f37f2b666e4c8b0ec0874e0888)
+        ;
+
+        
+    
+    
+            var circle_marker_14602a60bc8aa5fa83cf8e71b94d0bac = L.circleMarker(
+                [10.769, 106.7],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.58, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_06edf8b75d2830c1a80c739314607e8c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_410af5014b02aee2aec4caa50b1439e0 = $(`<div id="html_410af5014b02aee2aec4caa50b1439e0" style="width: 100.0%; height: 100.0%;">ORD045<br>999 Nguyễn Trãi, Phường Nguyễn Cư Trinh,</div>`)[0];
+                popup_06edf8b75d2830c1a80c739314607e8c.setContent(html_410af5014b02aee2aec4caa50b1439e0);
+            
+        
+
+        circle_marker_14602a60bc8aa5fa83cf8e71b94d0bac.bindPopup(popup_06edf8b75d2830c1a80c739314607e8c)
+        ;
+
+        
+    
+    
+            var circle_marker_825aaedfe163bc0db17e87c1555413be = L.circleMarker(
+                [10.7845, 106.696],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.0, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_7523913f4d4be61075244c61e6cc6b97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f1c323bd7714ddff87bf767fff62c4d = $(`<div id="html_1f1c323bd7714ddff87bf767fff62c4d" style="width: 100.0%; height: 100.0%;">ORD046<br>123 Lý Chính Thắng, Phường 8, Quận 1, TP</div>`)[0];
+                popup_7523913f4d4be61075244c61e6cc6b97.setContent(html_1f1c323bd7714ddff87bf767fff62c4d);
+            
+        
+
+        circle_marker_825aaedfe163bc0db17e87c1555413be.bindPopup(popup_7523913f4d4be61075244c61e6cc6b97)
+        ;
+
+        
+    
+    
+            var circle_marker_e99f87257a6cbf24bf75e27385c2bab4 = L.circleMarker(
+                [10.7722, 106.705],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.1, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_d8b6659f967cabcfd44a2fa14cc7731f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e91f812821a4cb6dfabb0951871beae0 = $(`<div id="html_e91f812821a4cb6dfabb0951871beae0" style="width: 100.0%; height: 100.0%;">ORD047<br>456 Phùng Khắc Khoan, Phường Đa Kao, Quậ</div>`)[0];
+                popup_d8b6659f967cabcfd44a2fa14cc7731f.setContent(html_e91f812821a4cb6dfabb0951871beae0);
+            
+        
+
+        circle_marker_e99f87257a6cbf24bf75e27385c2bab4.bindPopup(popup_d8b6659f967cabcfd44a2fa14cc7731f)
+        ;
+
+        
+    
+    
+            var circle_marker_07a57855ac3b1ee77568d71ecb1fa98c = L.circleMarker(
+                [10.7808, 106.69],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.24, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_4defd10d89c6d71610c02e299f1563f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cba10818f0524c7925fecd13bc0e0a00 = $(`<div id="html_cba10818f0524c7925fecd13bc0e0a00" style="width: 100.0%; height: 100.0%;">ORD048<br>789 Ký Con, Phường Nguyễn Thái Bình, Quậ</div>`)[0];
+                popup_4defd10d89c6d71610c02e299f1563f7.setContent(html_cba10818f0524c7925fecd13bc0e0a00);
+            
+        
+
+        circle_marker_07a57855ac3b1ee77568d71ecb1fa98c.bindPopup(popup_4defd10d89c6d71610c02e299f1563f7)
+        ;
+
+        
+    
+    
+            var circle_marker_523c6b085e80b803ad92b77adb4b7780 = L.circleMarker(
+                [10.774, 106.694],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.76, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_3507e175b6e80e7ae4730b5eb1387ea8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_acb269f8e82ea0eb43482d01e19988f7 = $(`<div id="html_acb269f8e82ea0eb43482d01e19988f7" style="width: 100.0%; height: 100.0%;">ORD049<br>321 Đỗ Quang Đẩu, Phường Phạm Ngũ Lão, Q</div>`)[0];
+                popup_3507e175b6e80e7ae4730b5eb1387ea8.setContent(html_acb269f8e82ea0eb43482d01e19988f7);
+            
+        
+
+        circle_marker_523c6b085e80b803ad92b77adb4b7780.bindPopup(popup_3507e175b6e80e7ae4730b5eb1387ea8)
+        ;
+
+        
+    
+    
+            var circle_marker_b36748728a535a649dee0a52869432d8 = L.circleMarker(
+                [10.7778, 106.707],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.44, "stroke": true, "weight": 3}
+            ).addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+    
+        var popup_56c62b151c845975d43fcf841c67d3ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7443976ec293df7f5a4d801b92e68b46 = $(`<div id="html_7443976ec293df7f5a4d801b92e68b46" style="width: 100.0%; height: 100.0%;">ORD050<br>654 Bùi Viện, Phường Phạm Ngũ Lão, Quận </div>`)[0];
+                popup_56c62b151c845975d43fcf841c67d3ca.setContent(html_7443976ec293df7f5a4d801b92e68b46);
+            
+        
+
+        circle_marker_b36748728a535a649dee0a52869432d8.bindPopup(popup_56c62b151c845975d43fcf841c67d3ca)
+        ;
+
+        
+    
+    
+            var heat_map_75a91515d2cf06c0b13a2d6c5161a7aa = L.heatLayer(
+                [[11.0, 0.0, 0.0], [10.7769, 106.701, 0.52], [10.7821, 106.695, 1.25], [10.7713, 106.703, 0.3], [10.7865, 106.699, 0.8699999999999999], [10.7745, 106.702, 0.25], [10.7798, 106.698, 0.6799999999999999], [10.77, 106.705, 1.85], [10.7685, 106.692, 1.5], [10.773, 106.696, 1.02], [10.7805, 106.69, 0.45], [10.775, 106.708, 0.72], [10.768, 106.698, 0.2], [10.7775, 106.702, 0.55], [10.781, 106.693, 0.9800000000000001], [10.787, 106.697, 1.4], [10.7718, 106.7, 0.38], [10.7695, 106.704, 1.15], [10.7835, 106.696, 0.42000000000000004], [10.7725, 106.706, 0.75], [10.785, 106.699, 0.27999999999999997], [10.7742, 106.701, 1.3199999999999998], [10.779, 106.691, 1.9], [10.776, 106.703, 0.15], [10.788, 106.697, 0.8], [10.7705, 106.707, 0.9199999999999999], [10.784, 106.692, 1.75], [10.7815, 106.701, 0.32], [10.7675, 106.693, 1.1], [10.7758, 106.709, 0.4], [10.7782, 106.693, 2.3], [10.7698, 106.696, 0.65], [10.7735, 106.705, 0.22000000000000003], [10.78, 106.694, 0.58], [10.777, 106.691, 1.95], [10.7665, 106.7, 0.85], [10.7855, 106.693, 0.35], [10.7702, 106.703, 1.2], [10.7748, 106.698, 1.6], [10.7795, 106.705, 0.18], [10.7688, 106.694, 2.1], [10.7828, 106.701, 0.48], [10.771, 106.709, 0.95], [10.786, 106.695, 0.7], [10.7755, 106.692, 1.35], [10.769, 106.7, 0.29], [10.7845, 106.696, 2.5], [10.7722, 106.705, 0.55], [10.7808, 106.69, 1.1199999999999999], [10.774, 106.694, 0.38], [10.7778, 106.707, 1.72]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 15,
+  "blur": 10,
+}
+            );
+        
+    
+            heat_map_75a91515d2cf06c0b13a2d6c5161a7aa.addTo(map_43cb457e85a5d59b5389630e9310de6e);
+        
+</script>
+</html>
